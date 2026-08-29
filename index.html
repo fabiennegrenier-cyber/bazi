@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaZi-Janae 八字</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#222;padding:0.5rem;overflow-x:hidden}
+.app{max-width:1320px;margin:0 auto}
+.section{background:#fff;border:0.5px solid #ddd;border-radius:8px;padding:1rem;margin-bottom:12px;text-align:center}
+.sec-title{font-size:14px;color:#666;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+
+/* Formulaire */
+.form-card{border:1.5px solid #888;border-radius:6px;overflow:hidden;display:inline-flex;flex-direction:column;width:396px;max-width:100%;text-align:left}
+.form-row{display:flex;align-items:center;border-bottom:0.5px solid #ccc}
+.form-row:last-child{border-bottom:none}
+.form-card input,.form-card select,.form-card button,.form-card .form-ro,.form-card .geo-sum,.loc-item,.loc-msg{font-family:inherit}
+.form-card input::placeholder{color:#999;font-style:italic;opacity:1}
+.form-card select.empty{color:#999;font-style:italic}
+.form-card select option{color:#222;font-style:normal}
+.form-msg{font-size:11px;color:#a33;text-align:center;padding:0 10px 8px}
+.btn-sec{font-family:inherit;display:inline-flex;align-items:center;gap:8px;padding:8px 24px;background:#fff;border:0.5px solid #888;border-radius:6px;font-size:13px;font-weight:500;color:#444;cursor:pointer}
+.btn-sec:hover,.print-btn:hover{background:#f0f0ee}
+#print-btn-wrap{display:none;justify-content:center;align-items:center;gap:12px;padding:8px 0 4px}
+#temporalWrap{justify-content:center;align-items:center;gap:12px;margin-top:16px}
+.hint-line{font-size:13px;color:#777;font-style:italic;margin-top:14px;text-align:center}
+.intro-line{font-size:13px;color:#666;font-style:italic;line-height:1.55;text-align:center;max-width:760px;margin:0 auto 22px;padding-bottom:18px;border-bottom:0.5px solid #ddd}
+.spinner-wrap .spin-btns{order:-1}
+.form-label{font-size:11px;color:#666;width:122px;flex-shrink:0;padding:7px 10px;background:#f5f5f3;border-right:0.5px solid #ccc;text-align:right}
+.form-input{padding:5px 10px;flex:1;min-width:0;display:flex;align-items:center;overflow:hidden}
+.form-input select,.form-input input[type=number]{border:none;background:transparent;color:#222;font-size:13px;font-weight:500;padding:2px 0;outline:none;width:100%;-moz-appearance:textfield;-webkit-appearance:none;appearance:none}
+.form-input input[type=number]::-webkit-inner-spin-button,.form-input input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+.form-input input[type=text]{border:none;background:transparent;color:#222;font-size:13px;font-weight:500;padding:2px 0;outline:none;width:100%}
+.spinner-wrap{display:flex;align-items:center;flex:1;min-width:0;gap:6px}
+.spin-btns{display:flex;flex-direction:column;gap:1px;flex-shrink:0}
+.spin-btn{width:16px;height:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#999;font-size:9px;line-height:1;user-select:none;border-radius:2px}
+.spin-btn:hover{color:#222;background:#eee}
+.form-btn-row{padding:10px;text-align:center;border-top:1px solid #ccc;background:#f5f5f3}
+.btn{padding:8px 32px;background:#fff;border:0.5px solid #888;border-radius:6px;font-size:13px;font-weight:500;color:#222;cursor:pointer}
+.btn:hover{background:#f0f0ee}
+
+/* Tableau thème */
+.bazi-wrap{border:1.5px solid #888;border-radius:4px;overflow:hidden;display:inline-block}
+.bazi-table{border-collapse:collapse;table-layout:fixed;width:550px}
+.side-table{border-collapse:collapse;table-layout:fixed}
+.side-table td{border:0.5px solid #bbb;padding:0;vertical-align:middle}
+.bazi-table td{border:0.5px solid #bbb;padding:0;vertical-align:middle}
+.row-label{font-size:11px;color:#555;text-align:center;vertical-align:middle;padding:6px 8px;background:#f5f5f3;width:118px;border-right:1.5px solid #888 !important;line-height:1.4;text-transform:uppercase;letter-spacing:.03em;font-weight:500}
+.col-pilier{text-align:center}
+.cell-header{font-size:11px;color:#555;padding:6px 4px;background:#f5f5f3;text-align:center;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+.cell-data{font-size:12px;color:#222;padding:6px 4px;text-align:center;font-weight:500}
+.hsv-toggle{cursor:pointer}
+.hsv-toggle span{border-bottom:1px dotted #999}
+.hsv-toggle:hover span{border-bottom-color:#333;color:#000}
+.cell-tronc{display:flex;flex-direction:column;align-items:center;padding:8px 4px 6px;gap:2px}
+.cell-god{font-size:11px;color:#555;min-height:11px}
+.hs-god{font-size:10px;color:#555}
+.cell-god,.hs-god{color:#555!important}
+.cell-hs{display:flex;flex-direction:column;align-items:center;padding:5px 4px;gap:0}
+.hs-slot{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:62px;justify-content:flex-start;padding-top:3px}
+.cell-stars{font-size:11px;color:#444;padding:5px 4px;text-align:center;line-height:1.6}
+.cell-nayin{font-size:11px;color:#555;padding:5px 4px;text-align:center;line-height:1.3}
+
+/* Maître */
+.dm-section{display:flex;align-items:center;gap:14px}
+.dm-details{flex:1}
+.dm-name{font-size:14px;font-weight:500}
+.dm-sub{font-size:12px;color:#888;margin-top:2px}
+.sbar{height:7px;background:#eee;border-radius:4px;overflow:hidden;margin-top:5px}
+.sbar-fill{height:100%;border-radius:4px}
+.sbar-lbl{font-size:11px;color:#888;margin-top:3px}
+
+/* 5 éléments */
+.elem-bars{display:flex;flex-direction:column;gap:5px}
+.e-row{display:flex;align-items:center;gap:8px}
+.e-name{font-size:12px;width:45px}
+.e-role{font-size:10px;width:75px;color:#888}
+.e-bg{flex:1;height:7px;background:#eee;border-radius:4px;overflow:hidden}
+.e-fill{height:100%;border-radius:4px}
+.e-pct{font-size:11px;color:#888;width:30px;text-align:right}
+
+/* Dayuns */
+.dayuns-outer{overflow-x:auto}.dayuns-inner{min-width:860px}
+.lp-wrap{border:1.5px solid #888;border-radius:4px;overflow:hidden}
+.lp-header-row{display:flex;flex-direction:row-reverse;border-bottom:1.5px solid #888}
+.lp-header-row>div{flex:1;min-width:0;text-align:center;font-size:10px;font-weight:500;color:#777;padding:5px 2px;background:#f5f5f3;border-left:0.5px solid #bbb}
+.lp-header-row>div:last-child{border-left:none}
+.lp-start{display:block;font-size:8px;color:#999;font-weight:400;margin-top:1px}
+.lp-grid-row{display:flex;flex-direction:row-reverse;border-bottom:0.5px solid #bbb}
+.lp-grid-row>*{flex:1;min-width:0;border-left:0.5px solid #bbb}.lp-grid-row>*:last-child{border-left:none}
+.lp-stars-row{display:flex;flex-direction:row-reverse;border-bottom:0.5px solid #bbb}
+.lp-stars-row>*{flex:1;min-width:0;border-left:0.5px solid #bbb}.lp-stars-row>*:last-child{border-left:none}
+.lp-nayin-row{display:flex;flex-direction:row-reverse}
+.lp-nayin-row>*{flex:1;min-width:0;border-left:0.5px solid #bbb}.lp-nayin-row>*:last-child{border-left:none}
+.lp-stars-cell{text-align:center;font-size:10px;color:#444;padding:4px 3px;line-height:1.5;min-height:14px}
+.lp-nayin-cell{text-align:center;font-size:10px;color:#555;padding:4px 3px;line-height:1.3}
+.drill-sub{text-transform:none;letter-spacing:0;color:#999;font-weight:400;font-size:12px}
+.day-grid{display:flex;flex-wrap:wrap;gap:4px}
+.day-cell{border:0.5px solid #bbb;border-radius:4px;padding:4px 3px;width:52px;text-align:center;cursor:pointer;background:#fff}
+.day-cell:hover{background:#faf9f5}
+.day-cell.sel{background:#f4e6c8;border-color:#cbb98d}
+.day-cell.cur{box-shadow:inset 0 0 0 1.5px #555}
+.day-cell.wide{width:78px}
+.day-cell .dc-n{font-size:9px;color:#777}
+.day-cell .dc-gz{font-size:15px;line-height:1.1;margin-top:1px}
+.lp-col.lp-sel,.lp-header-row>div.lp-sel{background:#f4e6c8!important}
+.lp-years-title{font-size:14px;color:#666;font-weight:500;margin-top:16px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.lp-years-wrap{border:1.5px solid #888;border-radius:4px;overflow:hidden}
+.lp-years-grid{display:flex;flex-direction:row-reverse;align-items:stretch}
+.lp-years-grid>*{flex:1;min-width:0;border-left:0.5px solid #bbb}.lp-years-grid>*:last-child{border-left:none}
+.lp-years-col{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:5px 3px}
+.lp-year-item{display:flex;align-items:center;justify-content:center;gap:3px;padding:1px 0}
+.lp-year-item.cur{background:#d8d8d3;border-radius:3px;padding:1px 3px;margin:0 -3px}
+.lp-years-col.cur{background:#ededea}
+.lp-years-col.sel{background:#f4e6c8}
+.lp-year-item{cursor:pointer;border-radius:3px}
+.lp-year-item:hover{background:#eee}
+.lp-year-item.sel{background:#e5cf9c;border-radius:3px;padding:1px 3px;margin:0 -3px}
+.lp-year-item.sel .lp-year-num{color:#333;font-weight:600}
+.lp-col{cursor:pointer}
+.lp-col:hover,.lp-header-row>div:hover{background:#faf9f5}
+.lp-col.lp-sel,.lp-header-row>div.lp-sel{background:#f4e6c8!important}
+.lp-header-row>div{cursor:pointer}
+.lp-year-num{font-size:9px;color:#555;white-space:nowrap;flex-shrink:0;width:28px;text-align:right}
+.lp-col{text-align:center;display:flex;flex-direction:column;overflow:hidden}
+.lp-col.lp-cur,.lp-header-row>div.lp-cur{background:#ededea}
+.lp-tronc{display:flex;flex-direction:column;align-items:center;padding:5px 3px 3px;gap:1px}
+.lp-div{height:0.5px;background:#ccc;flex-shrink:0}
+.lp-branch{display:flex;flex-direction:column;align-items:center;padding:5px 3px 3px;gap:1px}
+.lp-hs{display:flex;flex-direction:column;align-items:center;padding:3px;gap:0}
+.lp-hs-slot{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:40px;justify-content:flex-start;padding-top:2px}
+</style>
+<style>
+.print-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 24px;background:#fff;border:0.5px solid #888;border-radius:6px;font-size:13px;font-weight:500;color:#444;cursor:pointer}
+.print-btn:hover{background:#f0f0ee}
+.print-footer{display:none}
+.credits{margin-top:18px;font-size:10px;color:#aaa;text-align:center;line-height:1.6}
+.credits a{color:#999;text-decoration:underline}
+/* Lieu de naissance & heure solaire */
+.form-label{line-height:1.25}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{font-family:inherit;font-size:11px;padding:3px 9px;border:0.5px solid #aaa;background:#fff;border-radius:4px;cursor:pointer;color:#555}
+.seg button:hover{background:#f0f0ee}
+.seg button.on{background:#333;color:#fff;border-color:#333}
+.form-ro{font-size:13px;font-weight:500;color:#222;padding:2px 0}
+.form-ro em{font-style:normal;color:#888;font-size:11px;font-weight:400}
+.geo-sum{display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;cursor:pointer;font-size:12px;color:#999;font-style:italic;gap:8px}
+.geo-sum>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.geo-sum .chev{font-size:8px;color:#999;flex-shrink:0}
+#geoToggle{cursor:pointer}
+#geoToggle:hover{background:#fafaf8}
+.loc-results{border-top:0.5px solid #ccc;max-height:190px;overflow-y:auto;background:#fff}
+.loc-item{padding:6px 10px;font-size:12px;cursor:pointer;border-bottom:0.5px solid #eee;text-align:left}
+.loc-item:last-child{border-bottom:none}
+.loc-item:hover{background:#f0f0ee}
+.loc-item span{display:block;color:#777;font-size:10px;margin-top:1px}
+.loc-msg{padding:7px 10px;font-size:11px;color:#777;text-align:left}
+.unit{font-size:11px;color:#777;padding-left:6px;flex-shrink:0}
+#tzOff{flex:0 0 74px;width:74px}
+.tz-note{font-size:10px;color:#777;padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tz-note u{cursor:pointer}
+.tsv-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:12px;text-align:left;max-width:540px}
+.tsv-k{color:#555}
+.tsv-v{color:#222;font-weight:500}
+.tsv-hl{font-size:14px!important;font-weight:600;padding-top:4px;color:#222}
+.tsv-warn{font-size:11px;color:#a33;margin-top:8px;max-width:540px;text-align:left}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #form-section,#print-btn-wrap,#pr-row2,.credits,#temporalWrap,.hint-line,.intro-line{display:none!important}
+  .print-footer{display:block!important;position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:7px;color:#555;border-top:0.5px solid #ccc;padding:2px 0;background:#fff}
+  body{background:#fff!important;padding:0!important}
+  .app{padding:2mm!important}
+  .section{border:none!important;background:#fff!important;padding:2px 0!important;margin-bottom:4px!important;text-align:left!important}
+  .sec-title{font-size:9px!important;margin-bottom:3px!important}
+  #result{display:block!important}
+  #pr-top{padding:0!important;text-align:left!important}
+  #pr-main-row{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:0!important}
+  #pr-theme{flex:0 0 auto!important}
+  #pr-curdayun,#pr-curdate{width:auto!important;flex:0 0 auto!important;border:0.5px solid #888!important}
+  .bazi-table,.side-table{width:auto!important}
+  .bazi-table col,.side-table col{width:66px!important}
+  .bazi-table col:first-child{width:78px!important}
+  .side-gap{flex:0 0 8px!important;min-width:8px!important}
+  .bazi-wrap{border:0.5px solid #aaa!important}
+  .bazi-table td{border:0.5px solid #ccc!important}
+  .row-label{background:#f0f0f0!important;font-size:8px!important;width:75px!important;padding:2px 3px!important}
+  .cell-header{background:#f0f0f0!important;font-size:8px!important;padding:2px!important}
+  .cell-data{font-size:8px!important;padding:2px!important}
+  .cell-tronc{padding:3px 2px!important}
+  .cell-god{font-size:7px!important;min-height:9px!important}
+  .hs-slot{min-height:44px!important}
+  .cell-stars,.cell-nayin{font-size:7px!important;padding:2px!important}
+  .e-bg{background:#ddd!important}
+  .lp-col.lp-cur{background:#ededea!important}
+  .lp-year-item.cur{background:#d8d8d3!important}
+  .lp-years-col.cur{background:#ededea!important}
+  .lp-years-col.sel,.lp-col.lp-sel{background:#f4e6c8!important}
+  .lp-year-item.sel{background:#e5cf9c!important}
+  .dayuns-outer{overflow:visible!important}
+  .dayuns-inner{min-width:0!important;width:100%!important}
+  .lp-wrap,.lp-years-wrap{border:0.5px solid #aaa!important}
+  .lp-header-row>div{font-size:7px!important;padding:2px!important}
+  .lp-start{font-size:6px!important}
+  .lp-stars-cell,.lp-nayin-cell{font-size:6px!important;padding:1px!important}
+  .lp-years-col{padding:2px!important;gap:1px!important}
+  .lp-year-num{font-size:6px!important;width:20px!important}
+  #pr-tsv{display:block!important;page-break-inside:avoid}
+  #pr-main-row{overflow-x:visible!important}
+  .day-cell{width:40px!important;padding:2px 1px!important}
+  .day-cell .dc-gz{font-size:11px!important}
+  .tsv-grid{font-size:8px!important;gap:1px 10px!important;max-width:none!important}
+  .tsv-hl{font-size:9px!important;padding-top:2px!important}
+  .tsv-warn{font-size:7px!important;margin-top:3px!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="section" id="form-section">
+  <div class="sec-title">Renseignez vos données de naissance</div>
+  <div class="form-card">
+    <div class="form-row" title="Le genre fixe le sens de déroulement des grandes périodes"><div class="form-label">Genre</div><div class="form-input"><div class="spinner-wrap"><div class="spin-btns"><div class="spin-btn" onclick="spinGender(1)">▲</div><div class="spin-btn" onclick="spinGender(-1)">▼</div></div><select id="gd"><option value="">Sélectionner</option><option value="f">Femme</option><option value="m">Homme</option></select></div></div></div>
+    <div class="form-row"><div class="form-label">Année</div><div class="form-input"><div class="spinner-wrap"><div class="spin-btns"><div class="spin-btn" onclick="spin('yr',1,1900,2060,1980);updateDayMax()">▲</div><div class="spin-btn" onclick="spin('yr',-1,1900,2060,1980);updateDayMax()">▼</div></div><input type="number" id="yr" min="1900" max="2060" value="" placeholder="Choisir l'année" oninput="updateDayMax()"></div></div></div>
+    <div class="form-row"><div class="form-label">Mois</div><div class="form-input"><div class="spinner-wrap"><div class="spin-btns"><div class="spin-btn" onclick="spinMonth(1)">▲</div><div class="spin-btn" onclick="spinMonth(-1)">▼</div></div><select id="mo" onchange="updateDayMax()"><option value="">Faire défiler les mois</option><option value="1">Janvier</option><option value="2">Février</option><option value="3">Mars</option><option value="4">Avril</option><option value="5">Mai</option><option value="6">Juin</option><option value="7">Juillet</option><option value="8">Août</option><option value="9">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option></select></div></div></div>
+    <div class="form-row"><div class="form-label">Jour</div><div class="form-input"><div class="spinner-wrap"><div class="spin-btns"><div class="spin-btn" onclick="spinDay(1)">▲</div><div class="spin-btn" onclick="spinDay(-1)">▼</div></div><input type="number" id="dy" min="1" max="31" value="" placeholder="Choisir le jour"></div></div></div>
+    <div class="form-row" title="Heure inscrite sur l'acte de naissance, telle que lue sur les horloges du lieu"><div class="form-label">Heure légale</div><div class="form-input"><div class="spinner-wrap"><div class="spin-btns"><div class="spin-btn" onclick="spinTime(1)">▲</div><div class="spin-btn" onclick="spinTime(-1)">▼</div></div><input type="text" id="hr" value="" placeholder="Saisir l'heure — HH:MM" maxlength="5"></div></div></div>
+    <div class="form-row" title="Entrez les premières lettres de votre ville, puis choisissez dans la liste"><div class="form-label">Lieu</div><div class="form-input"><input type="text" id="loc" value="" placeholder="Inscrire votre ville" autocomplete="off" spellcheck="false"></div></div>
+    <div class="loc-results" id="locResults" style="display:none"></div>
+    <div class="form-row" id="geoToggle" title="Renseignez vous-même la latitude, la longitude et le décalage horaire — cliquez pour afficher ou masquer"><div class="form-label">Coordonnées du lieu</div><div class="form-input"><div class="geo-sum"><span id="geoSum">—</span><span class="chev" id="geoChev">▶</span></div></div></div>
+    <div id="geoBlock" style="display:none">
+      <div class="form-row" title="Positive vers le nord, négative vers le sud"><div class="form-label">Latitude</div><div class="form-input"><input type="number" id="latI" step="0.0001" value="" placeholder="Latitude en degrés"><span class="unit">° N</span></div></div>
+      <div class="form-row" title="Positive vers l'est, négative vers l'ouest — c'est elle qui commande la correction de longitude"><div class="form-label">Longitude</div><div class="form-input"><input type="number" id="lonI" step="0.0001" value="" placeholder="Longitude en degrés"><span class="unit">° E</span></div></div>
+      <div class="form-row" title="Décalage légal en vigueur au lieu et à la date de naissance, heure d'été comprise. Format +01:00"><div class="form-label">Décalage horaire</div><div class="form-input"><input type="text" id="tzOff" value="" placeholder="±HH:MM"><span class="tz-note" id="tzNote"></span></div></div>
+    </div>
+    <div class="form-row" title="Calculée à partir du lieu : correction de longitude, équation du temps et fuseau en vigueur à la date de naissance"><div class="form-label">Heure solaire vraie</div><div class="form-input"><span class="form-ro" id="hsvOut">—</span></div></div>
+    <div class="form-msg" id="formMsg" style="display:none"></div>
+    <div class="form-btn-row"><button class="btn" id="calcBtn">Calculer mon BaZi →</button></div>
+  </div>
+</div>
+<div id="result" style="display:none;height:0;overflow:hidden;margin:0;padding:0">
+  <div class="section" id="pr-top" style="text-align:left">
+    <div class="sec-title" style="text-align:center">Les Quatre Piliers 四柱</div>
+    <div id="pr-main-row" style="display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:0;width:100%;overflow-x:auto;padding-bottom:4px">
+      <div id="pr-theme" style="flex:0 0 auto;min-width:0"><div class="bazi-wrap" style="display:inline-block"><table class="bazi-table" id="baziTable"></table></div></div>
+      <div class="side-gap" id="gap1" style="flex:0 0 20px;min-width:20px"></div>
+      <div id="pr-curdayun" style="border:1.5px solid #888;border-radius:4px;overflow:hidden;background:#fff;width:108px;flex:0 0 108px"></div>
+      <div style="flex:0 0 20px;min-width:20px"></div>
+      <div id="pr-curdate" style="border:1.5px solid #888;border-radius:4px;overflow:hidden;background:#fff;flex:0 0 auto;width:432px"></div>
+    </div>
+    <div id="temporalWrap" style="display:none"><button type="button" class="btn-sec" id="temporalBtn">Afficher le temporel &#8595;</button><button type="button" class="btn-sec" id="temporalResetBtn" style="display:none">Réinitialiser le temporel</button></div>
+  </div>
+  <div class="section" id="pr-tsv" style="text-align:left;display:none"><div class="sec-title">Heure solaire vraie ☉</div><div id="tsvDiv"></div></div>
+  <div class="section" id="pr-dayuns">
+    <div class="intro-line">Le dayun et l'année en cours s'affichent par défaut à côté du thème. Vous pouvez modifier cet affichage en cliquant dans les tableaux ci-dessous. Une fois l'année choisie, vous pourrez sélectionner un mois, un jour et une heure.</div>
+    <div class="sec-title">Grandes Périodes 大运<span id="lpNote" style="text-transform:none;letter-spacing:0"></span></div>
+    <div class="dayuns-outer"><div class="dayuns-inner">
+      <div class="lp-wrap"><div class="lp-header-row" id="lpHeader"></div><div class="lp-grid-row" id="lpTopGrid"></div><div class="lp-nayin-row" id="lpNayinRow" style="border-bottom:0.5px solid #bbb"></div><div class="lp-stars-row" id="lpStarsRow" style="border-bottom:none"></div></div>
+      <div class="lp-years-title">ANNÉES 年</div>
+      <div class="lp-years-wrap"><div class="lp-years-grid" id="lpYearsGrid"></div></div>
+      <div class="hint-line">Cliquez sur une année pour ajouter son binôme au thème, puis de la même façon sur un mois, un jour et une heure.</div>
+    </div></div>
+  </div>
+  <div class="section" id="pr-months" style="display:none"><div class="sec-title">Mois 月 <span class="drill-sub" id="moTitle"></span></div>
+    <div class="day-grid" id="moGrid"></div>
+  </div>
+  <div class="section" id="pr-days" style="display:none"><div class="sec-title">Jours 日 <span class="drill-sub" id="dyTitle"></span></div>
+    <div class="day-grid" id="dyGrid"></div>
+  </div>
+  <div class="section" id="pr-hours" style="display:none"><div class="sec-title">Heures 時 <span class="drill-sub" id="hrTitle"></span></div>
+    <div class="day-grid" id="hrGrid"></div>
+  </div>
+  <div id="pr-row2" style="display:flex;flex-direction:row;align-items:stretch;gap:12px;flex-wrap:wrap">
+    <div class="section" id="pr-dm" style="flex:1 1 300px;min-width:0;text-align:left;margin-bottom:0"><div class="sec-title">Maître du Jour 日主</div><div class="dm-section" id="dmDiv"></div></div>
+    <div class="section" id="pr-elems" style="flex:1 1 300px;min-width:0;text-align:left;margin-bottom:0"><div class="sec-title">Cinq Éléments &amp; Facteurs</div><div class="elem-bars" id="elemsDiv"></div></div>
+  </div>
+
+<div id="print-btn-wrap">
+  <button class="print-btn" onclick="window.print()">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Imprimer / Enregistrer en PDF
+  </button>
+<button type="button" class="btn-sec" id="resetBtn">Nouveau calcul</button></div>
+<div class="credits">Recherche de lieux : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) et <a href="https://adresse.data.gouv.fr/" target="_blank" rel="noopener">API Adresse</a> (Etalab) &nbsp;·&nbsp; Termes solaires calculés par série VSOP87</div>
+<div class="print-footer">Ressource p&#233;dagogique Janae (in)formation &nbsp;|&nbsp; BaZi-Janae &nbsp;|&nbsp; Tous droits r&#233;serv&#233;s Fabienne Grenier</div>
+</div>
+</div>
+<script>
+const ECOLS={Bois:'rgb(92,138,0)',Feu:'rgb(191,63,127)',Terre:'rgb(215,98,19)',Métal:'rgb(162,123,0)',Eau:'rgb(68,114,196)'};
+function isLeap(y){return(y%4===0&&y%100!==0)||(y%400===0);}
+function dim(y,m){return[0,31,isLeap(y)?29:28,31,30,31,30,31,31,30,31,30,31][m];}
+function updateDayMax(){const y=parseInt(document.getElementById('yr').value)||1986,m=parseInt(document.getElementById('mo').value)||1,mx=dim(y,m),el=document.getElementById('dy');el.max=mx;if(parseInt(el.value)>mx)el.value=mx;}
+function spin(id,d,mn,mx,seed){const el=document.getElementById(id);if(el.value===''||isNaN(parseInt(el.value))){el.value=(seed!==undefined?seed:mn);return;}let v=parseInt(el.value);v+=d;if(v<mn)v=mx;if(v>mx)v=mn;el.value=v;}
+function spinDay(d){const y=parseInt(document.getElementById('yr').value)||1986,m=parseInt(document.getElementById('mo').value)||1;spin('dy',d,1,dim(y,m),1);}
+function spinGender(d){const el=document.getElementById('gd');el.value=(el.value==='f')?'m':'f';markSelects();}
+function spinMonth(d){const el=document.getElementById('mo');let v=(el.value===''?1:(parseInt(el.value)||1)+d);if(v<1)v=12;if(v>12)v=1;el.value=v;markSelects();updateDayMax();if(typeof refresh==='function')refresh();}
+function spinTime(d){const el=document.getElementById('hr');if(!/^\d{1,2}:\d{2}$/.test(el.value)){el.value='12:00';return;}const p=el.value.split(':');let h=parseInt(p[0])||0,mn=parseInt(p[1])||0;mn+=d*5;if(mn>=60){mn=0;h++;}if(mn<0){mn=55;h--;}if(h>=24)h=0;if(h<0)h=23;el.value=String(h).padStart(2,'0')+':'+String(mn).padStart(2,'0');}
+function parseTime(s){const p=(s||'').split(':');let h=parseInt(p[0]),mn=parseInt(p[1]);if(isNaN(h))h=0;if(isNaN(mn))mn=0;return{h:Math.max(0,Math.min(23,h)),mn:Math.max(0,Math.min(59,mn))};}
+updateDayMax();
+const MOIS_FR=['','Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const JIEQI={1900:[4,6,5,6,6,7,8,8,8,8,7,6],1901:[4,6,5,6,6,7,8,8,8,8,7,6],1902:[4,6,5,6,6,7,8,8,8,8,7,6],1903:[4,6,5,6,6,7,8,8,8,8,7,6],1904:[5,7,6,6,7,8,8,9,9,8,8,7],1905:[4,6,5,6,6,7,8,8,8,8,7,6],1906:[4,6,5,6,6,7,8,8,8,8,7,6],1907:[4,6,5,6,6,7,8,8,8,8,7,6],1908:[5,7,5,6,7,7,8,9,9,8,8,7],1909:[4,6,5,6,6,7,8,8,8,8,7,6],1910:[4,6,5,6,6,7,8,8,8,8,7,6],1911:[4,6,5,6,6,7,8,8,8,8,7,6],1912:[5,7,5,6,6,7,8,9,9,8,8,7],1913:[4,6,5,6,6,7,8,8,8,8,7,6],1914:[4,6,5,6,6,7,8,8,8,8,7,6],1915:[4,6,5,6,6,7,8,8,8,8,7,6],1916:[5,7,5,6,6,7,8,8,9,8,8,7],1917:[4,6,5,6,6,7,8,8,8,8,7,6],1918:[4,6,5,6,6,7,8,8,8,8,7,6],1919:[4,6,5,6,6,7,8,8,8,8,7,6],1920:[5,7,5,6,6,7,8,8,9,8,8,7],1921:[4,6,5,6,6,7,8,8,8,8,7,6],1922:[4,6,5,6,6,7,8,8,8,8,7,6],1923:[4,6,5,6,6,7,8,8,8,8,7,6],1924:[5,7,5,6,6,7,8,8,9,8,8,7],1925:[4,6,5,6,6,7,8,8,8,8,7,6],1926:[4,6,5,6,6,7,8,8,8,8,7,6],1927:[4,6,5,6,6,7,8,8,8,8,7,6],1928:[5,7,5,6,6,7,8,8,9,8,8,7],1929:[4,6,5,6,6,7,8,8,8,8,7,6],1930:[4,6,5,6,6,7,8,8,8,8,7,6],1931:[4,6,5,6,6,7,8,8,8,8,7,6],1932:[5,7,5,6,6,7,8,8,9,8,8,7],1933:[4,6,5,6,6,7,8,8,8,8,7,6],1934:[4,6,5,6,6,7,8,8,8,8,7,6],1935:[4,6,5,6,6,7,8,8,8,8,7,6],1936:[5,7,5,6,6,7,8,8,8,8,7,6],1937:[4,6,5,6,6,7,8,8,8,8,7,6],1938:[4,6,5,6,6,7,8,8,8,8,7,6],1939:[4,6,5,6,6,7,8,8,8,8,7,6],1940:[5,7,5,6,6,7,8,8,8,8,7,6],1941:[4,6,5,6,6,7,8,8,8,8,7,6],1942:[4,6,5,6,6,7,8,8,8,8,7,6],1943:[4,6,5,6,6,7,8,8,8,8,7,6],1944:[5,7,5,6,6,7,8,8,8,8,7,6],1945:[4,6,5,6,6,7,8,8,8,8,7,6],1946:[4,6,5,6,6,7,8,8,8,8,7,6],1947:[4,6,5,6,6,7,8,8,8,8,7,6],1948:[5,7,5,6,6,7,8,8,8,8,7,6],1949:[4,6,5,6,6,7,8,8,8,8,7,6],1950:[4,6,6,6,6,7,8,8,8,8,7,6],1951:[4,6,6,6,6,7,8,8,8,8,7,6],1952:[5,7,5,6,6,7,8,8,8,8,7,6],1953:[4,6,5,6,6,7,8,8,8,8,7,6],1954:[4,6,5,6,6,7,8,8,8,8,7,6],1955:[4,6,5,6,6,7,8,8,8,8,7,6],1956:[5,7,5,6,6,7,8,8,8,8,7,6],1957:[4,6,5,6,6,7,8,8,8,8,7,6],1958:[4,6,5,6,6,7,8,8,8,8,7,6],1959:[4,6,5,6,6,7,8,8,8,8,7,6],1960:[5,7,5,6,6,7,8,8,8,8,7,6],1961:[4,6,5,6,6,7,8,8,8,8,7,6],1962:[4,6,5,6,6,7,8,8,8,8,7,6],1963:[4,6,5,6,6,7,8,8,8,8,7,6],1964:[5,7,5,6,6,7,8,8,8,8,7,6],1965:[4,6,5,6,6,7,8,8,8,8,7,6],1966:[4,6,5,6,6,7,8,8,8,8,7,6],1967:[4,6,5,6,6,7,8,8,8,8,7,6],1968:[5,7,5,6,6,7,8,8,8,8,7,6],1969:[4,6,5,6,6,7,8,8,8,8,7,6],1970:[4,6,5,6,6,7,8,8,8,8,7,6],1971:[4,6,5,6,6,7,8,8,8,8,7,6],1972:[5,7,5,6,6,7,8,8,8,8,7,6],1973:[4,6,5,6,6,7,8,8,8,8,7,6],1974:[4,6,5,6,6,7,8,8,8,8,7,6],1975:[4,6,5,6,6,7,8,8,8,8,7,6],1976:[5,7,5,6,6,7,8,8,8,8,7,6],1977:[4,6,5,6,6,7,8,8,8,8,7,6],1978:[4,6,5,6,6,7,8,8,8,8,7,6],1979:[4,6,5,6,6,7,8,8,8,8,7,6],1980:[5,7,5,6,6,7,8,8,8,8,7,6],1981:[4,6,5,6,6,7,8,8,8,8,7,6],1982:[4,6,5,6,6,7,8,8,8,8,7,6],1983:[4,6,5,6,6,7,8,8,8,8,7,6],1984:[5,7,5,6,6,7,8,8,8,8,7,6],1985:[4,6,5,6,6,7,8,8,8,8,7,6],1986:[4,6,5,6,6,7,8,8,8,8,7,6],1987:[4,6,5,6,6,7,8,8,8,8,7,6],1988:[4,6,5,5,6,7,8,8,8,8,7,6],1989:[4,6,5,6,6,7,8,8,8,7,7,6],1990:[4,6,5,6,6,7,8,8,8,8,7,6],1991:[4,6,5,6,6,7,8,8,8,8,7,6],1992:[4,6,4,5,6,7,8,8,8,7,7,6],1993:[4,6,5,6,6,7,8,8,8,8,7,6],1994:[4,6,5,6,6,7,8,8,8,8,7,6],1995:[4,6,5,6,6,7,8,8,8,8,7,6],1996:[4,6,4,5,6,7,8,8,8,7,7,6],1997:[4,6,5,6,6,7,8,8,8,8,7,6],1998:[4,6,5,6,6,7,8,8,8,8,7,6],1999:[4,6,5,6,6,7,8,8,8,8,7,6],2000:[4,6,4,5,6,7,8,8,8,7,7,6],2001:[3,6,5,6,6,7,8,8,8,8,7,6],2002:[4,6,5,6,6,7,8,8,8,8,7,6],2003:[4,6,6,6,6,7,8,8,8,8,7,6],2004:[4,6,4,5,6,7,8,8,8,7,7,6],2005:[4,6,5,6,6,7,8,8,8,8,7,6],2006:[4,6,5,6,6,7,8,8,8,8,7,6],2007:[4,6,5,6,6,7,8,8,8,8,7,6],2008:[4,6,4,5,6,7,8,8,8,7,7,6],2009:[4,6,5,6,6,7,8,8,8,8,7,6],2010:[4,6,5,6,6,7,8,8,8,8,7,6],2011:[4,6,6,6,6,7,8,8,8,8,7,6],2012:[4,6,4,5,6,7,8,8,8,7,7,6],2013:[4,6,5,5,6,7,8,8,8,8,7,6],2014:[4,6,5,6,6,7,8,8,8,8,7,6],2015:[4,6,6,6,6,7,8,8,8,8,7,6],2016:[4,5,4,5,6,7,8,8,8,7,7,6],2017:[3,6,5,5,6,7,8,8,8,8,7,6],2018:[4,6,5,6,6,7,8,8,8,8,7,6],2019:[4,6,5,6,6,7,8,8,8,8,7,6],2020:[4,5,4,5,6,7,8,8,8,7,7,6],2021:[3,6,5,5,6,7,8,8,8,8,7,6],2022:[4,6,5,6,6,7,8,8,8,8,7,6],2023:[4,6,5,6,6,7,8,8,8,8,7,6],2024:[4,5,4,5,6,7,8,8,8,7,7,6],2025:[3,6,5,5,6,7,8,8,8,7,7,6],2026:[4,6,5,6,6,7,8,8,8,8,7,6],2027:[4,6,5,6,6,7,8,8,8,8,7,6],2028:[4,5,4,5,6,7,7,8,8,7,7,5],2029:[3,6,5,5,6,7,8,8,8,7,7,5],2030:[4,6,5,6,6,7,8,8,8,8,7,6],2031:[4,6,5,6,6,7,8,8,8,8,7,6],2032:[4,5,4,5,5,7,7,8,8,7,7,5],2033:[3,6,5,5,6,7,8,8,8,7,7,5],2034:[4,6,5,5,6,7,8,8,8,7,7,6],2035:[4,6,6,6,6,7,8,8,8,8,7,6],2036:[4,5,4,5,5,7,7,8,8,7,7,5],2037:[3,6,5,5,6,7,8,8,8,7,7,5],2038:[4,6,5,5,6,7,8,8,8,7,7,6],2039:[4,6,6,6,6,7,8,8,8,8,7,6],2040:[4,5,4,5,5,7,7,8,8,7,7,5],2041:[3,6,5,5,6,7,8,8,8,7,7,5],2042:[4,6,5,5,6,7,8,8,8,7,7,6],2043:[4,6,6,6,6,7,8,8,8,8,7,6],2044:[4,5,4,5,5,7,7,8,8,7,7,5],2045:[3,6,5,5,6,7,8,8,8,7,7,5],2046:[4,6,5,5,6,7,8,8,8,7,7,6],2047:[4,6,6,6,6,7,8,8,8,8,7,6],2048:[4,5,4,5,5,6,7,8,8,7,7,5],2049:[3,6,5,5,6,7,8,8,8,7,7,5],2050:[4,6,5,5,6,7,8,8,8,7,7,6],2051:[4,6,6,6,6,7,8,8,8,8,7,6],2052:[4,5,4,5,5,6,7,8,8,7,7,5],2053:[3,6,5,5,6,7,8,8,8,7,7,5],2054:[4,6,5,5,6,7,8,8,8,7,7,6],2055:[4,6,6,6,6,7,8,8,8,8,7,6],2056:[4,5,4,5,5,6,7,8,8,7,7,5],2057:[3,6,5,5,6,7,8,8,8,7,7,5],2058:[4,6,5,5,6,7,8,8,8,7,7,6],2059:[4,6,6,6,6,7,8,8,8,8,7,6],2060:[4,5,4,5,5,6,7,8,8,7,7,5]};
+function getBaziMonth(y,m,d){const jq=JIEQI[y]||JIEQI[2000],jN=JIEQI[y+1]||jq,jP=JIEQI[y-1]||jq;const bo=[[y-1,1,jP[11]],[y,2,jq[0]],[y,3,jq[1]],[y,4,jq[2]],[y,5,jq[3]],[y,6,jq[4]],[y,7,jq[5]],[y,8,jq[6]],[y,9,jq[7]],[y,10,jq[8]],[y,11,jq[9]],[y,12,jq[10]],[y+1,1,jN[11]],[y+1,2,jN[0]]];const bm=[1,2,3,4,5,6,7,8,9,10,11,0,1,2];const dt=new Date(y,m-1,d);let r=1;for(let i=0;i<bo.length;i++){const[by,bm2,bd]=bo[i];if(dt>=new Date(by,bm2-1,bd))r=bm[i];}return r;}
+function getMonthTronc(yt,mb){return([2,4,6,8,0][yt%5]+(mb-2+12)%12)%10;}
+const T=[{c:'甲',p:'Jiǎ',e:'Bois',y:1,fr:'Bois Yang'},{c:'乙',p:'Yǐ',e:'Bois',y:0,fr:'Bois Yin'},{c:'丙',p:'Bǐng',e:'Feu',y:1,fr:'Feu Yang'},{c:'丁',p:'Dīng',e:'Feu',y:0,fr:'Feu Yin'},{c:'戊',p:'Wù',e:'Terre',y:1,fr:'Terre Yang'},{c:'己',p:'Jǐ',e:'Terre',y:0,fr:'Terre Yin'},{c:'庚',p:'Gēng',e:'Métal',y:1,fr:'Métal Yang'},{c:'辛',p:'Xīn',e:'Métal',y:0,fr:'Métal Yin'},{c:'壬',p:'Rén',e:'Eau',y:1,fr:'Eau Yang'},{c:'癸',p:'Guǐ',e:'Eau',y:0,fr:'Eau Yin'}];
+const B=[
+  {c:'子',p:'Zǐ', a:'Rat',    e:'Eau',   hs:[9]},
+  {c:'丑',p:'Chǒu',a:'Bœuf', e:'Terre', hs:[5,9,7]},
+  {c:'寅',p:'Yín', a:'Tigre', e:'Bois',  hs:[0,2,4]},
+  {c:'卯',p:'Mǎo', a:'Lièvre',e:'Bois',  hs:[1]},
+  {c:'辰',p:'Chén',a:'Dragon',e:'Terre', hs:[4,1,9]},
+  {c:'巳',p:'Sì',  a:'Serpent',e:'Feu',  hs:[2,6,4]},
+  {c:'午',p:'Wǔ',  a:'Cheval', e:'Feu',  hs:[3,5]},
+  {c:'未',p:'Wèi', a:'Chèvre', e:'Terre',hs:[5,3,1]},
+  {c:'申',p:'Shēn',a:'Singe',  e:'Métal',hs:[6,8,4]},
+  {c:'酉',p:'Yǒu', a:'Coq',    e:'Métal',hs:[7]},
+  {c:'戌',p:'Xū',  a:'Chien',  e:'Terre',hs:[4,7,3]},
+  {c:'亥',p:'Hài', a:'Cochon', e:'Eau',  hs:[8,0]},
+];
+const NY=['Or dans la mer','Or dans la mer','Feu de la fournaise','Feu de la fournaise','Bois de la forêt','Bois de la forêt','Terre bord de route','Terre bord de route','Or tranchant','Or tranchant','Feu sur la montagne','Feu sur la montagne','Eau fond du ravin','Eau fond du ravin','Terre du sommet','Terre du sommet','Métal blanc en fusion','Métal blanc en fusion','Bois du saule','Bois du saule','Eau de source','Eau de source','Terre du toit','Terre du toit','Feu de la foudre','Feu de la foudre','Bois de pin','Bois de pin','Eau courante','Eau courante','Or dans le sable','Or dans le sable','Feu sur la pente','Feu sur la pente','Bois des plaines','Bois des plaines','Terre du mur','Terre du mur','Or en feuille','Or en feuille','Feu de la lampe','Feu de la lampe','Eau Voie Lactée','Eau Voie Lactée','Grande terre','Grande terre','Or des épingles','Or des épingles','Bois du mûrier','Bois du mûrier','Eau de la rivière','Eau de la rivière','Terre de sable','Terre de sable','Feu céleste','Feu céleste','Bois de grenadier','Bois de grenadier','Eau de l\'océan','Eau de l\'océan'];
+const TGN=['Parallèle','Parallèle','Production','Production','Richesse','Richesse','Pouvoir','Pouvoir','Ressource','Ressource'];
+const TGA=[' ↑',' ↓',' ↑',' ↓',' ↑',' ↓',' ↑',' ↓',' ↑',' ↓'];
+function tgL(i){return i<0?'':TGN[i]+TGA[i]}
+const NTB={0:[1,7],1:[0,8],2:[11,9],3:[11,9],4:[1,7],5:[0,8],6:[1,7],7:[2,6],8:[3,5],9:[3,5]};
+const LU=[2,3,5,6,5,6,8,9,11,0],EP=[3,2,6,5,6,5,9,8,0,11],WC=[5,6,8,9,8,9,11,0,2,3],JY=[4,5,7,8,7,8,10,11,1,2];
+function gJX(b){if([8,0,4].includes(b))return 0;if([5,9,1].includes(b))return 9;if([2,6,10].includes(b))return 6;if([11,3,7].includes(b))return 3;return -1;}
+function gHG(b){if([8,0,4].includes(b))return 4;if([5,9,1].includes(b))return 1;if([2,6,10].includes(b))return 10;if([11,3,7].includes(b))return 7;return -1;}
+function gCP(b){if([8,0,4].includes(b))return 2;if([5,9,1].includes(b))return 11;if([2,6,10].includes(b))return 8;if([11,3,7].includes(b))return 5;return -1;}
+function gTH(b){if([8,0,4].includes(b))return 9;if([5,9,1].includes(b))return 6;if([2,6,10].includes(b))return 3;if([11,3,7].includes(b))return 0;return -1;}
+function calcStars(tp,DT,YB,DB,lp){const nb=NTB[DT]||[],cJY=gJX(YB),cJD=gJX(DB),cHY=gHG(YB),cHD=gHG(DB),cCY=gCP(YB),cCD=gCP(DB),cTY=gTH(YB),cTD=gTH(DB);return tp.map(p=>{const s=new Set(),b=p.b,isYB=!lp&&b===YB,isDB=!lp&&b===DB;if(nb.includes(b))s.add('Noble 天乙');if(LU[DT]===b)s.add('Prospérité 禄');if(EP[DT]===b)s.add('Épée 羊刃');if(WC[DT]===b)s.add('Intellect 文昌');if(JY[DT]===b)s.add('Chariot d\'Or 金舆');if(cJY>=0&&b===cJY&&!isYB)s.add('Général 将星');if(cJD>=0&&b===cJD&&!isDB)s.add('Général 将星');if(cHY>=0&&b===cHY&&!isYB)s.add('Couverture 华盖');if(cHD>=0&&b===cHD&&!isDB)s.add('Couverture 华盖');if(cCY>=0&&b===cCY&&!isYB)s.add('Cheval postal 驿马');if(cCD>=0&&b===cCD&&!isDB)s.add('Cheval postal 驿马');if(cTY>=0&&b===cTY&&!isYB)s.add('Fleur de Pêche 桃花');if(cTD>=0&&b===cTD&&!isDB)s.add('Fleur de Pêche 桃花');return[...s];});}
+function getTG(dm,si){const dE=T[dm].e,dY=T[dm].y,sE=T[si].e,sY=T[si].y,sp=dY===sY;const g={Bois:'Feu',Feu:'Terre',Terre:'Métal',Métal:'Eau',Eau:'Bois'},c={Bois:'Terre',Feu:'Métal',Terre:'Eau',Métal:'Bois',Eau:'Feu'},gb={Feu:'Bois',Terre:'Feu',Métal:'Terre',Eau:'Métal',Bois:'Eau'};if(dE===sE)return sp?0:1;if(g[dE]===sE)return sp?2:3;if(c[dE]===sE)return sp?4:5;if(c[sE]===dE)return sp?6:7;if(gb[dE]===sE)return sp?8:9;return -1;}
+function ytf(y){return((y-4)%10+10)%10}function ybf(y){return((y-4)%12+12)%12}
+const AD=new Date(1986,1,26),AT=7,AB=1;
+function dayGZ(y,mo,d){const diff=Math.round((new Date(y,mo-1,d)-AD)/86400000);return{t:((AT+diff)%10+10)%10,b:((AB+diff)%12+12)%12};}
+function hbf(h){if(h===23||h===0)return 0;return Math.floor((h+1)/2)%12;}
+function htf(dt,hb){return([0,2,4,6,8][dt%5]+hb)%10}
+function nayin(ti,bi){return NY[(((6*ti-5*bi)%60)+60)%60]||''}
+function hsCell(bi,dm,small){const hs=B[bi].hs,sc=small?'lp-hs-slot':'hs-slot',cc=small?'lp-hs':'cell-hs',fsC=small?'14px':'22px',fsE=small?'8px':'11px',fsG=small?'8px':'11px';let html=`<div class="${cc}">`;for(let i=0;i<3;i++){html+=`<div class="${sc}">`;if(i<hs.length){const hi=hs[i],col=ECOLS[T[hi].e],g=getTG(dm,hi);html+=`<div style="font-size:${fsC};color:${col}">${T[hi].c}</div><div style="font-size:${fsE};font-weight:500;color:${col}">${T[hi].fr}</div><div class="hs-god" style="font-size:${fsG}">${tgL(g)}</div>`;}html+=`</div>`;}return html+`</div>`;}
+function troncCell(ti,dm,isDM){const god=isDM?'MdJ':tgL(getTG(dm,ti)),col=ECOLS[T[ti].e];return`<div class="cell-tronc"><div class="cell-god">${god}</div><div style="font-size:11px;font-weight:500;color:${col}">${T[ti].fr}</div><div style="font-size:11px;color:${col}">${T[ti].p}</div><div style="font-size:30px;line-height:1;margin:2px 0;color:${col}">${T[ti].c}</div></div>`;}
+function branchCell(bi){const col=ECOLS[B[bi].e];return`<div style="display:flex;flex-direction:column;align-items:center;padding:8px 4px 6px;gap:2px"><div style="font-size:30px;line-height:1;margin:2px 0;color:${col}">${B[bi].c}</div><div style="font-size:11px;color:${col};text-transform:uppercase;letter-spacing:.04em;font-weight:500">${B[bi].p}</div><div style="font-size:10px;color:${col};text-transform:lowercase">${B[bi].a}</div></div>`;}
+function lbl(t){const p=t.trim().split(' ');if(p.length>=2){const m=Math.ceil(p.length/2);return p.slice(0,m).join(' ')+'<br>'+p.slice(m).join(' ');}return t;}
+
+
+/* ══════════════ TERMES SOLAIRES 節氣 ══════════════
+   Longitude apparente du Soleil par serie VSOP87 tronquee (Terre),
+   corrigee de la nutation et de l'aberration. Les instants obtenus
+   sont en temps universel. La table JIEQI reste en secours. */
+const VL=[[[175347045.67,0,0],[3341656.46,4.6692568,6283.07585],[34894.28,4.6261024,12566.1517],[3417.57,2.8288658,3.5231183],[3497.06,2.744118,5753.3848849],[3135.9,3.6276704,77713.7714681],[2676.22,4.4180835,7860.4193924],[2342.69,6.1351624,3930.2096962],[1273.17,2.0370966,529.6909651],[1324.29,0.7424636,11506.7697698],[901.86,2.0450544,26.2983198],[1199.17,1.1096294,1577.3435424],[857.22,3.5084916,398.1490034],[779.79,1.1788265,5223.6939198],[990.25,5.2326813,5884.9268466],[753.14,2.5333905,5507.5532387],[505.26,4.5829256,18849.22755],[492.38,4.2050664,775.5226113],[356.65,2.9195412,0.0673103],[284.12,1.8986903,796.2980068],[242.81,0.3448114,5486.7778432],[317.09,5.8490195,11790.6290887],[271.04,0.3148861,10977.0788047],[206.16,4.8064661,2544.3144199],[205.38,1.8694781,5573.1428014],[202.26,2.457678,6069.7767546],[126.18,1.0830263,20.7753955],[155.52,0.8330607,213.2990954],[115.13,0.6454491,0.9803211],[102.85,0.6359985,4694.0029547],[101.72,4.2667982,7.113547],[99.21,6.2099294,2146.1654165],[132.21,3.4111828,2942.4634233],[97.61,0.6810127,155.4203994],[85.13,1.2987074,6275.962303],[74.65,1.7550892,5088.6288398],[101.89,0.9756922,15720.8387849],[84.71,3.6708009,71430.6956181],[73.55,4.6792657,801.8209311],[73.87,3.5031944,3154.6870849],[78.76,3.0369831,12036.4607349],[79.64,1.8079133,17260.1546547],[85.8,5.9832263,161000.6857377],[56.96,2.784304,6286.5989683],[61.15,1.8183981,7084.8967811],[69.63,0.832976,9437.7629349],[56.12,4.3869488,14143.4952424],[62.45,3.9776388,8827.3902699],[51.15,0.2830686,5856.4776591],[55.58,3.4700601,6279.5527316],[41.04,5.3681735,8429.2412665],[51.6,1.3328275,1748.0164131],[51.99,0.1891495,12139.5535091],[49,0.4873507,1194.4470102],[39.2,6.16833,10447.3878396],[35.57,1.7759731,6812.7668151],[36.77,6.0413386,10213.2855462],[36.6,2.5695524,1059.3819302],[33.29,0.593095,17789.8456198],[35.95,1.7087611,2352.8661538],[40.94,2.3985088,19651.0484811],[30.05,2.7397512,1349.8674097],[30.41,0.4429446,83996.8473181],[23.66,0.4847357,8031.0922631],[23.57,2.0652772,3340.6124267],[21.09,4.1482546,951.7184063],[24.74,0.2148476,3.5904287],[25.35,3.1647095,4690.4798364],[22.82,5.2219789,4705.7323075],[21.42,1.4256374,16730.4636896],[21.89,5.555943,553.5694028],[17.48,4.560529,135.06508],[19.93,5.2220847,12168.0026966],[19.86,5.7747017,6309.3741698],[20.3,0.3713379,283.8593189],[14.42,4.1931533,242.728604],[16.23,5.9883772,11769.8536932],[15.08,4.1956718,6256.7775302],[19.12,3.8222,23581.2581773],[18.89,5.3862688,149854.4001348],[14.35,3.7235508,38.0276726],[17.9,2.2149074,13367.9726311],[12.05,2.6222959,955.5997416],[11.29,0.1773933,4164.3119896],[13.97,4.4013814,6681.2248534],[13.62,1.8893447,7632.9432597],[12.5,1.1305241,5.5229243],[10.5,5.3590952,1592.5960136],[10.33,6.1998257,6438.4962494],[12,1.0035146,632.7837393],[10.83,0.3273452,103.0927742],[10.01,6.0291496,5746.2713379],[10.52,0.9387181,11926.2544137]],[[628331966747.49,0,0],[206058.86,2.6782346,6283.07585],[4303.43,2.6351265,12566.1517],[425.26,1.5904698,3.5231183],[108.98,2.96618,1577.3435424],[93.48,2.5921284,18849.22755],[119.26,5.7955749,26.2983198],[72.12,1.1384616,529.6909651],[67.77,1.874723,398.1490034],[67.33,4.4091824,5507.5532387],[59.03,2.8879704,5223.6939198],[55.98,2.1747168,155.4203994],[45.41,0.3980308,796.2980068],[36.37,0.4662474,775.5226113],[28.96,2.6470738,7.113547],[19.1,1.8462833,5486.7778432],[20.84,5.3413828,0.9803211],[18.51,4.9685512,213.2990954],[16.23,0.0321648,2544.3144199],[17.29,2.9911686,6275.962303],[15.83,1.4304929,2146.1654165],[14.62,1.2053237,10977.0788047],[11.88,3.2580482,5088.6288398],[11.51,2.0750242,4694.0029547],[12.46,2.8343229,1748.0164131],[11.81,5.2737979,1194.4470102],[10.64,0.766142,553.5694028]],[[52918.87,0,0],[8719.84,1.0720967,6283.07585],[309.12,0.8672882,12566.1517],[27.34,0.0529787,3.5231183],[16.33,5.1882669,26.2983198],[15.75,3.6845789,155.4203994]],[[289.23,5.843842,6283.07585],[34.95,0,0],[16.82,5.4876691,12566.1517]],[[114.08,3.1415927,0]]];
+const VR=[[[100013988.8,0,0],[1670699.63,3.0984635,6283.07585],[13956.02,3.0552461,12566.1517],[3083.72,5.1984667,77713.7714681],[1628.46,1.1738775,5753.3848849],[1575.57,2.8468525,7860.4193924],[924.8,5.4529223,11506.7697698],[542.44,4.5640915,3930.2096962]],[[103018.61,1.1074897,6283.07585],[1721.24,1.064423,12566.1517],[702.22,3.1415927,0]],[[4359.39,5.7845513,6283.07585]]];
+
+/* Ecart entre temps terrestre et temps universel, en secondes.
+   Polynomes d'Espenak & Meeus. */
+function deltaT(y){
+  let t;
+  if(y<1920){t=y-1900;return -2.79+t*(1.494119+t*(-0.0598939+t*(0.0061966-0.000197*t)));}
+  if(y<1941){t=y-1920;return 21.20+t*(0.84493+t*(-0.076100+0.0020936*t));}
+  if(y<1961){t=y-1950;return 29.07+0.407*t-t*t/233+t*t*t/2547;}
+  if(y<1986){t=y-1975;return 45.45+1.067*t-t*t/260-t*t*t/718;}
+  if(y<2005){t=y-2000;return 63.86+t*(0.3345+t*(-0.060374+t*(0.0017275+t*(0.000651814+0.00002373599*t))));}
+  if(y<2050){t=y-2000;return 62.92+t*(0.32217+0.005589*t);}
+  t=(y-1820)/100;return -20+32*t*t-0.5628*(2150-y);
+}
+
+function vsopSum(tab,t){
+  let tot=0;
+  for(let i=0;i<tab.length;i++){
+    let s=0,b=tab[i];
+    for(let j=0;j<b.length;j++)s+=b[j][0]*Math.cos(b[j][1]+b[j][2]*t);
+    tot+=s*Math.pow(t,i);
+  }
+  return tot;
+}
+
+/* Longitude apparente du Soleil, en degres, pour un jour julien en temps terrestre */
+function sunLongitude(jde){
+  const t=(jde-2451545)/365250,T=t*10,R=Math.PI/180;
+  let lon=vsopSum(VL,t)*1e-8/R+180;
+  const r=vsopSum(VR,t)*1e-8;
+  lon+=-0.09033/3600;
+  const om=(125.04452-1934.136261*T)*R,Ls=(280.4665+36000.7698*T)*R,Lm=(218.3165+481267.8813*T)*R;
+  const dpsi=(-17.20*Math.sin(om)-1.32*Math.sin(2*Ls)-0.23*Math.sin(2*Lm)+0.21*Math.sin(2*om))/3600;
+  const ab=-20.4898/(3600*r);
+  return ((lon+dpsi+ab)%360+360)%360;
+}
+
+/* Les douze jie qui ouvrent les mois BaZi.
+   k=0 Li Chun 315° -> branche 寅 ; k=11 Xiao Han 285° -> branche 丑 */
+function jieLongitude(k){return (315+30*k)%360;}
+function jieMonth(k){return k<=10?k+2:1;}
+function jieYearOffset(k){return k<=10?0:1;}
+
+const JIE_CACHE={};
+/* Instant du terme k de l'annee solaire y, en millisecondes epoch UTC */
+function jieMs(y,k){
+  const key=y+':'+k;if(JIE_CACHE[key]!==undefined)return JIE_CACHE[key];
+  const cy=y+jieYearOffset(k),cm=jieMonth(k),target=jieLongitude(k);
+  let jde=Date.UTC(cy,cm-1,5)/86400000+2440587.5;   // amorce : le 5 du mois
+  for(let i=0;i<8;i++){
+    let d=sunLongitude(jde)-target;
+    d=((d+180)%360+360)%360-180;
+    if(Math.abs(d)<1e-7)break;
+    jde-=d/0.9856473;                                // ~0.9856 deg par jour
+  }
+  const ms=(jde-2440587.5)*86400000-deltaT(cy)*1000;
+  JIE_CACHE[key]=ms;return ms;
+}
+
+/* Annee solaire (celle qui commence a Li Chun) contenant l'instant ms */
+function solarYearOf(ms){
+  const y=new Date(ms).getUTCFullYear();
+  return ms<jieMs(y,0)?y-1:y;
+}
+/* Branche du mois et annee BaZi, determinees sur l'instant reel */
+function baziMonthFromMs(ms){
+  const sy=solarYearOf(ms);
+  let k=0;
+  for(let i=0;i<12;i++)if(ms>=jieMs(sy,i))k=i;
+  return{branch:(k+2)%12,year:sy,k:k};
+}
+/* Dates de depart des grandes periodes.
+   3 j = 1 an, 1 j = 4 mois, 1 h = 5 j, 1 min = 2 h : la duree ecoulee
+   entre la naissance et le jie est dilatee d'un facteur 120.
+   Sens direct  : jie n = le n-ieme terme apres la naissance.
+   Sens inverse : jie n = le terme ouvrant le mois, puis les precedents. */
+const DAYUN_FACTOR=120;
+function dayunJie(sy,k,forward,n){
+  let cy=sy,ck=k;
+  if(forward){for(let i=0;i<n;i++){ck++;if(ck>11){ck=0;cy++;}}}
+  else{for(let i=1;i<n;i++){ck--;if(ck<0){ck=11;cy--;}}}
+  return jieMs(cy,ck);
+}
+function dayunStarts(ms,forward,count){
+  const{year:sy,k:k}=baziMonthFromMs(ms),out=[];
+  for(let n=1;n<=count;n++){
+    const j=dayunJie(sy,k,forward,n);
+    const gap=Math.round((forward?(j-ms):(ms-j))/60000)*60000;  // arrondi a la minute
+    out.push(ms+gap*DAYUN_FACTOR);
+  }
+  return out;
+}
+const JIE_NAMES=['Lì Chūn 立春','Jīng Zhé 驚蟄','Qīng Míng 清明','Lì Xià 立夏','Máng Zhòng 芒種','Xiǎo Shǔ 小暑','Lì Qiū 立秋','Bái Lù 白露','Hán Lù 寒露','Lì Dōng 立冬','Dà Xuě 大雪','Xiǎo Hán 小寒'];
+
+/* ══════════════ HEURE SOLAIRE VRAIE ══════════════ */
+
+/* Etat du lieu selectionne. tz = identifiant IANA (Europe/Paris). */
+let LOC={name:'',lat:null,lon:null,tz:''};
+let TZMANUAL=false;
+let HSVPIN=false;
+
+/* ---- Fuseau horaire historique via la base tzdata du navigateur ---- */
+function zoneOffsetAt(zone,ms){
+  try{
+    const dtf=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const p={};dtf.formatToParts(new Date(ms)).forEach(x=>{if(x.type!=='literal')p[x.type]=x.value;});
+    const asUTC=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+    return Math.round((asUTC-ms)/60000);
+  }catch(e){return null;}
+}
+/* Decalage en vigueur pour une heure locale donnee (deux iterations suffisent) */
+function offsetForWall(zone,y,mo,d,h,mi){
+  if(!zone)return null;
+  const wall=Date.UTC(y,mo-1,d,h,mi);
+  let off=zoneOffsetAt(zone,wall);if(off===null)return null;
+  off=zoneOffsetAt(zone,wall-off*60000);if(off===null)return null;
+  const off2=zoneOffsetAt(zone,wall-off*60000);
+  return off2===null?off:off2;
+}
+function isSummerTime(zone,y,mo,d,h,mi){
+  const o=offsetForWall(zone,y,mo,d,h,mi);
+  const a=offsetForWall(zone,y,1,15,12,0),b=offsetForWall(zone,y,7,15,12,0);
+  if(o===null||a===null||b===null)return false;
+  return o>Math.min(a,b);
+}
+function fmtOff(m){const s=m<0?'-':'+',a=Math.abs(m);return s+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');}
+function parseOff(s){
+  s=(s||'').trim().replace(',','.');
+  let m=s.match(/^([+-]?)(\d{1,2}):(\d{1,2})$/);
+  if(m)return (m[1]==='-'?-1:1)*(parseInt(m[2])*60+parseInt(m[3]));
+  m=s.match(/^([+-]?)(\d{1,2}(?:\.\d+)?)$/);
+  if(m)return Math.round((m[1]==='-'?-1:1)*parseFloat(m[2])*60);
+  return null;
+}
+
+/* ---- Equation du temps, algorithme NOAA, resultat en minutes ---- */
+function eqTimeMin(ms){
+  const R=Math.PI/180,t=(ms/86400000+2440587.5-2451545)/36525;
+  const l0=(280.46646+t*(36000.76983+t*0.0003032))%360;
+  const m=357.52911+t*(35999.05029-0.0001537*t);
+  const e=0.016708634-t*(0.000042037+0.0000001267*t);
+  const sec=21.448-t*(46.815+t*(0.00059-t*0.001813));
+  const e0=23+(26+sec/60)/60;
+  const om=125.04-1934.136*t;
+  const ec=e0+0.00256*Math.cos(om*R);
+  const yy=Math.pow(Math.tan(ec*R/2),2);
+  const q=yy*Math.sin(2*l0*R)-2*e*Math.sin(m*R)+4*e*yy*Math.sin(m*R)*Math.cos(2*l0*R)-0.5*yy*yy*Math.sin(4*l0*R)-1.25*e*e*Math.sin(2*m*R);
+  return 4*q/R;
+}
+
+/* ---- Annee BaZi : elle bascule a Li Chun, pas au 1er janvier ---- */
+function liChun(y){const jq=JIEQI[y]||JIEQI[2000];return new Date(y,1,jq[0]);}
+function baziYear(y,mo,d){return new Date(y,mo-1,d)<liChun(y)?y-1:y;}
+
+/* ---- Chaine complete : heure legale -> heure solaire vraie ---- */
+function solarTime(y,mo,d,h,mi,lon,zone,manualOff){
+  let off=manualOff,src='manuel';
+  if(off===null||off===undefined){off=offsetForWall(zone,y,mo,d,h,mi);src='auto';}
+  if(off===null||off===undefined){off=0;src='defaut';}
+  const utc=Date.UTC(y,mo-1,d,h,mi);
+  const utcMs=utc-off*60000;
+  const lonMin=lon*4;
+  const eot=eqTimeMin(utcMs);
+  const tsvMs=utcMs+(lonMin+eot)*60000;
+  const D=new Date(tsvMs);
+  return{off:off,src:src,utcMs:utcMs,lonMin:lonMin,eot:eot,tsvMs:tsvMs,
+    y:D.getUTCFullYear(),mo:D.getUTCMonth()+1,d:D.getUTCDate(),
+    h:D.getUTCHours(),mi:D.getUTCMinutes(),s:D.getUTCSeconds()};
+}
+
+/* ---- Recherche du lieu : Open-Meteo, repli API Adresse (France) ---- */
+async function geoSearch(q){
+  const out=[];
+  try{
+    const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language=fr&format=json&name='+encodeURIComponent(q));
+    if(r.ok){const j=await r.json();(j.results||[]).forEach(x=>out.push({
+      name:x.name,adm:[x.admin1,x.country].filter(Boolean).join(', '),
+      lat:x.latitude,lon:x.longitude,tz:x.timezone||''}));}
+  }catch(e){}
+  if(out.length)return out;
+  try{
+    const r=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=8&q='+encodeURIComponent(q));
+    if(r.ok){const j=await r.json();(j.features||[]).forEach(f=>{
+      const pr=f.properties||{},co=(f.geometry||{}).coordinates||[];
+      out.push({name:pr.city||pr.name||q,adm:(pr.context?pr.context+' · ':'')+'France',
+        lat:co[1],lon:co[0],tz:'Europe/Paris'});});}
+  }catch(e){}
+  return out;
+}
+
+/* ---- Interface : champ lieu, liste de resultats, decalage ---- */
+function updateTZ(){
+  const el=document.getElementById('tzOff'),note=document.getElementById('tzNote');
+  if(!el||!note)return;
+  if(TZMANUAL){note.innerHTML='saisi manuellement · <u>auto</u>';note.querySelector('u').onclick=function(){TZMANUAL=false;updateTZ();};return;}
+  if(!LOC.tz){note.textContent='fuseau inconnu — à saisir';return;}
+  const y=parseInt(document.getElementById('yr').value)||1986,
+        mo=parseInt(document.getElementById('mo').value)||1,
+        d=parseInt(document.getElementById('dy').value)||1,
+        tp=parseTime(document.getElementById('hr').value);
+  const off=offsetForWall(LOC.tz,y,mo,d,tp.h,tp.mn);
+  if(off===null){note.textContent='fuseau non résolu — à saisir';return;}
+  el.value=fmtOff(off);
+  note.textContent=LOC.tz+(isSummerTime(LOC.tz,y,mo,d,tp.h,tp.mn)?" · heure d'été":' · heure standard');
+}
+function pickLoc(r){
+  LOC={name:r.name,lat:r.lat,lon:r.lon,tz:r.tz};
+  document.getElementById('loc').value=r.name;
+  document.getElementById('latI').value=(+r.lat).toFixed(4);
+  document.getElementById('lonI').value=(+r.lon).toFixed(4);
+  document.getElementById('locResults').style.display='none';
+  TZMANUAL=false;refresh();
+}
+/* Resume replie des coordonnees */
+function updateGeoSum(){
+  const s=document.getElementById('geoSum');if(!s)return;
+  const la=parseFloat(document.getElementById('latI').value),
+        lo=parseFloat(document.getElementById('lonI').value),
+        off=document.getElementById('tzOff').value||'—';
+  if(isNaN(la)||isNaN(lo)){s.textContent='à renseigner ou à choisir par la ville';return;}
+  s.textContent=Math.abs(la).toFixed(2)+'°'+(la<0?'S':'N')+' · '+Math.abs(lo).toFixed(2)+'°'+(lo<0?'O':'E')+' · UTC'+off;
+}
+/* Heure solaire vraie affichee en direct sous l'heure legale */
+function updateHSV(){
+  const out=document.getElementById('hsvOut');if(!out)return;
+  const y=parseInt(document.getElementById('yr').value),
+        mo=parseInt(document.getElementById('mo').value),
+        d=parseInt(document.getElementById('dy').value),
+        lon=parseFloat(document.getElementById('lonI').value);
+  if(!y||!mo||!d||isNaN(lon)){out.innerHTML='<em>renseignez le lieu</em>';return;}
+  const tp=parseTime(document.getElementById('hr').value);
+  const manOff=TZMANUAL?parseOff(document.getElementById('tzOff').value):null;
+  if(TZMANUAL&&manOff===null){out.innerHTML='<em>décalage horaire illisible</em>';return;}
+  const S=solarTime(y,mo,d,tp.h,tp.mn,lon,LOC.tz,manOff);
+  const pd=n=>String(n).padStart(2,'0');
+  let txt=pd(S.h)+':'+pd(S.mi)+':'+pd(S.s);
+  if(S.y!==y||S.mo!==mo||S.d!==d)txt+=' <em>· '+S.d+' '+MOIS_FR[S.mo].toLowerCase()+' '+S.y+'</em>';
+  out.innerHTML=txt;
+}
+function markSelects(){['gd','mo'].forEach(function(id){const e=document.getElementById(id);if(e)e.classList.toggle('empty',e.value==='');});}
+function refresh(){markSelects();updateTZ();updateGeoSum();updateHSV();}
+/* Date locale du lieu de naissance pour un instant donne */
+function localAt(ms,fallbackOff){
+  let off=null;
+  if(LOC.tz)off=zoneOffsetAt(LOC.tz,ms);
+  if(off===null||off===undefined)off=fallbackOff;
+  return new Date(ms+off*60000);
+}
+function frDate(D){return D.getUTCDate()+' '+MOIS_FR[D.getUTCMonth()+1].toLowerCase()+' '+D.getUTCFullYear();}
+function frDateH(D){return frDate(D)+' à '+String(D.getUTCHours()).padStart(2,'0')+':'+String(D.getUTCMinutes()).padStart(2,'0');}
+function ageBetween(A,B){
+  let y=B.getUTCFullYear()-A.getUTCFullYear(),m=B.getUTCMonth()-A.getUTCMonth();
+  if(B.getUTCDate()<A.getUTCDate())m--;
+  if(m<0){y--;m+=12;}
+  return{y:y,m:m};
+}
+/* Repli / deploi du bloc coordonnees */
+function setGeoOpen(open){
+  const b=document.getElementById('geoBlock');
+  b.style.display=open?'block':'none';
+  document.getElementById('geoChev').textContent=open?'▼':'▶';
+}
+(function(){
+  const inp=document.getElementById('loc'),box=document.getElementById('locResults');
+  if(!inp||!box)return;
+  let timer=null,seq=0;
+  function show(html){box.innerHTML=html;box.style.display='block';}
+  inp.addEventListener('input',function(){
+    clearTimeout(timer);
+    const q=inp.value.trim();
+    if(q.length<2){box.style.display='none';return;}
+    timer=setTimeout(async function(){
+      const my=++seq;
+      show('<div class="loc-msg">Recherche…</div>');
+      const res=await geoSearch(q);
+      if(my!==seq)return;
+      if(!res.length){show('<div class="loc-msg">Aucun résultat — saisissez la latitude et la longitude à la main.</div>');return;}
+      box.innerHTML='';
+      res.forEach(function(r){
+        const div=document.createElement('div');
+        div.className='loc-item';
+        div.innerHTML=r.name+'<span>'+(r.adm||'')+' · '+(+r.lat).toFixed(3)+'°, '+(+r.lon).toFixed(3)+'°</span>';
+        div.onclick=function(){pickLoc(r);};
+        box.appendChild(div);
+      });
+      box.style.display='block';
+    },400);
+  });
+  ['latI','lonI'].forEach(function(id){
+    const e=document.getElementById(id);
+    if(e)e.addEventListener('input',function(){
+      LOC.lat=parseFloat(document.getElementById('latI').value);
+      LOC.lon=parseFloat(document.getElementById('lonI').value);
+      refresh();
+    });
+  });
+  const tz=document.getElementById('tzOff');
+  if(tz)tz.addEventListener('input',function(){TZMANUAL=true;refresh();});
+  ['yr','mo','dy','hr'].forEach(function(id){
+    const e=document.getElementById(id);
+    if(e){e.addEventListener('input',refresh);e.addEventListener('change',refresh);}
+  });
+  document.getElementById('geoToggle').onclick=function(){
+    setGeoOpen(document.getElementById('geoBlock').style.display==='none');
+  };
+  refresh();
+})();
+
+/* Les fleches du formulaire doivent aussi rafraichir le decalage */
+['spin','spinDay','spinTime'].forEach(function(fn){
+  const orig=window[fn];
+  window[fn]=function(){const r=orig.apply(this,arguments);refresh();return r;};
+});
+
+/* ---- Rendu du bloc de tracabilite ---- */
+function fmtDur(v){
+  const sg=v<0?'\u2212':'+',a=Math.abs(v),mm=Math.floor(a),ss=Math.round((a-mm)*60);
+  return sg+mm+' min '+String(ss).padStart(2,'0')+' s';
+}
+function renderTSV(S,civ,lieu,lat,lon,byr,jieK,jieAt){
+  const U=new Date(S.utcMs),pad=n=>String(n).padStart(2,'0');
+  const row=(k,v)=>'<div class="tsv-k">'+k+'</div><div class="tsv-v">'+v+'</div>';
+  const dateFr=(y,mo,d)=>d+' '+MOIS_FR[mo].toLowerCase()+' '+y;
+  let h='<div class="tsv-grid">';
+  h+=row('Heure légale',pad(civ.h)+':'+pad(civ.mi)+' · '+dateFr(civ.y,civ.mo,civ.d));
+  h+=row('Lieu',lieu+' — '+Math.abs(lat).toFixed(4)+'° '+(lat<0?'S':'N')+', '+Math.abs(lon).toFixed(4)+'° '+(lon<0?'O':'E'));
+  h+=row('Fuseau appliqué',(LOC.tz?LOC.tz+' · ':'')+'UTC'+fmtOff(S.off)+(S.src==='manuel'?' (saisi)':(LOC.tz&&isSummerTime(LOC.tz,civ.y,civ.mo,civ.d,civ.h,civ.mi)?" (heure d'été)":' (heure standard)')));
+  h+=row('Temps universel',pad(U.getUTCHours())+':'+pad(U.getUTCMinutes())+' · '+dateFr(U.getUTCFullYear(),U.getUTCMonth()+1,U.getUTCDate()));
+  h+=row('Correction longitude',fmtDur(S.lonMin));
+  h+=row('Équation du temps',fmtDur(S.eot));
+  if(jieK!==null&&jieK!==undefined&&jieAt){
+    const J=new Date(jieAt+S.off*60000);
+    h+=row('Mois ouvert par',JIE_NAMES[jieK]+' · '+J.getUTCDate()+' '+MOIS_FR[J.getUTCMonth()+1].toLowerCase()+' '+J.getUTCFullYear()+' à '+pad(J.getUTCHours())+':'+pad(J.getUTCMinutes())+' (heure légale du lieu)');
+  }
+  h+='<div class="tsv-k tsv-hl">Heure solaire vraie</div><div class="tsv-v tsv-hl">'+pad(S.h)+':'+pad(S.mi)+':'+pad(S.s)+' · '+dateFr(S.y,S.mo,S.d)+'</div>';
+  h+='</div>';
+  const shift=(S.y!==civ.y||S.mo!==civ.mo||S.d!==civ.d);
+  if(shift)h+='<div class="tsv-warn">La correction fait changer le jour solaire : les piliers du jour et de l\'heure sont établis sur le '+dateFr(S.y,S.mo,S.d)+'.</div>';
+  if(byr!==undefined&&byr!==S.y)h+='<div class="tsv-warn">Naissance antérieure à Lì Chūn (立春) : l\'année BaZi retenue est '+byr+' et non '+S.y+'.</div>';
+  document.getElementById('tsvDiv').innerHTML=h;
+}
+
+function formError(){
+  const g=id=>document.getElementById(id).value.trim();
+  if(!g('gd'))return'Choisissez le genre.';
+  if(!g('yr'))return"Choisissez l'année de naissance.";
+  if(!g('mo'))return'Choisissez le mois de naissance.';
+  if(!g('dy'))return'Choisissez le jour de naissance.';
+  if(!/^\d{1,2}:\d{2}$/.test(g('hr')))return"Saisissez l'heure au format HH:MM.";
+  if(g('lonI')===''||isNaN(parseFloat(g('lonI'))))return'Choisissez une ville ou saisissez les coordonnées du lieu.';
+  if(!LOC.tz&&parseOff(g('tzOff'))===null)return'Renseignez le décalage horaire du lieu de naissance.';
+  return null;
+}
+let CURERR=null;
+document.querySelectorAll('.form-card input,.form-card select').forEach(function(e){
+  ['input','change'].forEach(function(ev){e.addEventListener(ev,function(){
+    if(CURERR&&formError()!==CURERR){
+      document.getElementById('formMsg').style.display='none';CURERR=null;}
+  });});
+});
+document.getElementById('calcBtn').addEventListener('click',function(){
+  const msg=document.getElementById('formMsg'),err=formError();
+  if(err){msg.textContent=err;msg.style.display='block';CURERR=err;return;}
+  msg.style.display='none';CURERR=null;
+  const y=parseInt(document.getElementById('yr').value),m=parseInt(document.getElementById('mo').value),d=parseInt(document.getElementById('dy').value);
+  const{h,mn}=parseTime(document.getElementById('hr').value);
+  const gender=document.getElementById('gd').value;
+  // ── Heure solaire vraie : tous les piliers en decoulent ──
+  const lat=parseFloat(document.getElementById('latI').value)||0;
+  const lon=parseFloat(document.getElementById('lonI').value)||0;
+  const lieu=(document.getElementById('loc').value||'').trim()||'coordonnées saisies';
+  const manOff=TZMANUAL?parseOff(document.getElementById('tzOff').value):null;
+  const S=solarTime(y,m,d,h,mn,lon,LOC.tz,manOff);
+  const sY=S.y,sM=S.mo,sD=S.d,sH=S.h,sMn=S.mi;
+  // Mois et annee BaZi : bornes astronomiques, comparees sur l'instant reel.
+  // La table JIEQI reste en secours si le calcul echoue.
+  let byr,MB,jieK=null,jieAt=null;
+  try{
+    const bm=baziMonthFromMs(S.utcMs);
+    byr=bm.year;MB=bm.branch;jieK=bm.k;jieAt=jieMs(bm.year,bm.k);
+  }catch(e){
+    byr=baziYear(sY,sM,sD);MB=getBaziMonth(sY,sM,sD);
+  }
+  renderTSV(S,{y:y,mo:m,d:d,h:h,mi:mn},lieu,lat,lon,byr,jieK,jieAt);
+  const YT=ytf(byr),YB=ybf(byr),MT=getMonthTronc(YT,MB);
+  const dg=dayGZ(sY,sM,sD),DT=dg.t,DB=dg.b,HB=hbf(sH),HT=htf(DT,HB);
+  const hLbl=`${String(sH).padStart(2,'0')}:${String(sMn).padStart(2,'0')}`;
+  const pillars=[{label:'Heure 時',t:HT,b:HB,data:hLbl+' HSV'},{label:'Jour 日',t:DT,b:DB,data:`${sD}`},{label:'Mois 月',t:MT,b:MB,data:MOIS_FR[sM]},{label:'Année 年',t:YT,b:YB,data:`${byr}`}];
+  const st=calcStars(pillars,DT,YB,DB,false);
+  const row=(lb,cells)=>`<tr><td class="row-label">${lbl(lb)}</td>${cells.map(c=>`<td class="col-pilier">${c}</td>`).join('')}</tr>`;
+  const HSVTIP='Afficher le détail de l\'heure solaire vraie';
+  document.getElementById('baziTable').innerHTML=`<colgroup><col style="width:118px"><col style="width:108px"><col style="width:108px"><col style="width:108px"><col style="width:108px"></colgroup>`+row('Piliers',pillars.map((p,i)=>i===0?`<div class="cell-header hsv-toggle" title="${HSVTIP}"><span>${p.label}</span></div>`:`<div class="cell-header">${p.label}</div>`))+row('Date',pillars.map((p,i)=>i===0?`<div class="cell-data hsv-toggle" title="${HSVTIP}"><span>${p.data}</span></div>`:`<div class="cell-data">${p.data}</div>`))+row('Troncs célestes',pillars.map((p,i)=>troncCell(p.t,DT,i===1)))+row('Branches terrestres',pillars.map(p=>branchCell(p.b)))+row('Troncs cachés',pillars.map(p=>hsCell(p.b,DT,false)))+row('Nayins',pillars.map(p=>`<div class="cell-nayin">${nayin(p.t,p.b)}</div>`))+row('Étoiles',st.map(s=>`<div class="cell-stars">${s.length?s.join('<br>'):'&nbsp;'}</div>`));
+  const allP=[{t:YT,b:YB},{t:MT,b:MB},{t:DT,b:DB},{t:HT,b:HB}],dmE=T[DT].e,dmC=ECOLS[dmE];
+  const sup={Bois:'Eau',Feu:'Bois',Terre:'Feu',Métal:'Terre',Eau:'Métal'},sn=['Hiver','Hiver','Printemps','Printemps','Printemps','Été','Été','Été','Automne','Automne','Automne','Hiver'];
+  let sc2=0;if(B[MB].e===dmE)sc2+=100;else if(sup[dmE]===B[MB].e)sc2+=60;allP.forEach(p=>{if(T[p.t].e===dmE||T[p.t].e===sup[dmE])sc2+=20;if(B[p.b].e===dmE||B[p.b].e===sup[dmE])sc2+=15;});sc2=Math.min(sc2,400);
+  const sp2=Math.round(sc2/400*100),sl=sp2>60?'Fort':sp2>40?'Moyen':'Faible';
+  document.getElementById('dmDiv').innerHTML=`<div style="font-size:34px;color:${dmC}">${T[DT].c}</div><div class="dm-details"><div class="dm-name" style="color:${dmC}">${T[DT].fr} (${T[DT].p})</div><div class="dm-sub">Saison : ${sn[MB]} · Maître ${sl}</div><div class="sbar"><div class="sbar-fill" style="width:${sp2}%;background:${dmC}"></div></div></div>`;
+  const eS={Bois:0,Feu:0,Terre:0,Métal:0,Eau:0};allP.forEach(p=>{eS[T[p.t].e]+=20;eS[B[p.b].e]+=15;B[p.b].hs.forEach(hi=>{eS[T[hi].e]+=5;});});
+  const tot=Object.values(eS).reduce((a,b)=>a+b,0);
+  const g2={Bois:'Feu',Feu:'Terre',Terre:'Métal',Métal:'Eau',Eau:'Bois'},c2={Bois:'Terre',Feu:'Métal',Terre:'Eau',Métal:'Bois',Eau:'Feu'},cb2={Terre:'Bois',Métal:'Feu',Eau:'Terre',Bois:'Métal',Feu:'Eau'},gb2={Feu:'Bois',Terre:'Feu',Métal:'Terre',Eau:'Métal',Bois:'Eau'};
+  const ro=['Ressource','Parallèle','Production','Richesse','Pouvoir'],ef={'Parallèle':dmE,'Production':g2[dmE],'Richesse':c2[dmE],'Pouvoir':cb2[dmE],'Ressource':gb2[dmE]};
+  document.getElementById('elemsDiv').innerHTML=ro.map(r=>{const el=ef[r],pct=tot>0?Math.round(eS[el]/tot*100):0,col=ECOLS[el];return`<div class="e-row"><span class="e-name" style="color:${col}">${el}</span><span class="e-role">${r}</span><div class="e-bg"><div class="e-fill" style="width:${pct}%;background:${col}"></div></div><span class="e-pct">${pct}%</span></div>`;}).join('');
+  const isYang=T[YT].y===1,isMale=gender==='m',fwd=(isYang&&isMale)||(!isYang&&!isMale);
+  // Depart des grandes periodes : duree jusqu'au jie dilatee d'un facteur 120
+  const NLP=10;
+  let starts=null;
+  try{starts=dayunStarts(S.utcMs,fwd,NLP+1);}catch(e){starts=null;}
+  const bLocal=localAt(S.utcMs,S.off);
+  let ct=MT,cb=MB;const lps=[];
+  for(let i=0;i<NLP;i++){
+    if(fwd){ct=(ct+1)%10;cb=(cb+1)%12}else{ct=(ct+9)%10;cb=(cb+11)%12}
+    const ms=starts?starts[i]:(S.utcMs+(5+i*10)*365.2422*86400000);
+    const D=localAt(ms,S.off),a=ageBetween(bLocal,D);
+    lps.push({t:ct,b:cb,ms:ms,age:a.y,
+      lbl:(a.m>0?a.y+' a '+a.m+' m':a.y+(a.y<2?' an':' ans')),
+      dateLbl:frDate(D),
+      timeLbl:String(D.getUTCHours()).padStart(2,'0')+':'+String(D.getUTCMinutes()).padStart(2,'0'),
+      sy:D.getUTCFullYear()});
+  }
+  const lpEnd=starts?starts[NLP]:(S.utcMs+(5+NLP*10)*365.2422*86400000);
+  {
+    const note=document.getElementById('lpNote');
+    if(note&&starts){
+      const D=localAt(starts[0],S.off),a=ageBetween(bLocal,D);
+      note.textContent=' — départ à '+a.y+(a.y<2?' an':' ans')+(a.m>0?' et '+a.m+' mois':'')
+        +' le '+frDateH(D)+', sens '+(fwd?'direct':'inverse');
+    }else if(note){
+      note.textContent=' — départ estimé à 5 ans, sens '+(fwd?'direct':'inverse');
+    }
+  }
+  const cy=new Date().getFullYear(),NOWMS=Date.now(),lpst=calcStars(lps,DT,YB,DB,true);
+  document.getElementById('lpHeader').innerHTML=lps.map(lp=>`<div title="Cliquez pour afficher ce dayun à côté du thème">${lp.dateLbl}<span class="lp-start">${lp.timeLbl}</span></div>`).join('');
+  document.getElementById('lpTopGrid').innerHTML=lps.map(lp=>{const tC=ECOLS[T[lp.t].e],bC=ECOLS[B[lp.b].e];return`<div class="lp-col"><div class="lp-tronc"><div style="font-size:9px;color:#555">${tgL(getTG(DT,lp.t))}</div><div style="font-size:8px;font-weight:500;color:${tC}">${T[lp.t].fr}</div><div style="font-size:9px;color:${tC}">${T[lp.t].p}</div><div style="font-size:20px;line-height:1;margin:2px 0;color:${tC}">${T[lp.t].c}</div></div><div class="lp-div"></div><div class="lp-branch"><div style="font-size:20px;line-height:1;margin:2px 0;color:${bC}">${B[lp.b].c}</div><div style="font-size:10px;color:${bC};text-transform:uppercase;letter-spacing:.04em;font-weight:500">${B[lp.b].p}</div><div style="font-size:9px;color:${bC};text-transform:lowercase">${B[lp.b].a}</div></div><div class="lp-div" style="opacity:.5"></div>${hsCell(lp.b,DT,true)}</div>`;}).join('');
+  document.getElementById('lpStarsRow').innerHTML=lpst.map(s=>`<div class="lp-stars-cell">${s.length?s.join('<br>'):'&nbsp;'}</div>`).join('');
+  document.getElementById('lpNayinRow').innerHTML=lps.map(lp=>`<div class="lp-nayin-cell">${nayin(lp.t,lp.b)}</div>`).join('');
+  // Colonne latérale : même structure que le tableau thème
+  function sideCol(ti, bi, label) {
+    const starsArr = calcStars([{t:ti,b:bi}], DT, YB, DB, true)[0];
+    const starsHTML = starsArr.length ? starsArr.join('<br>') : '&nbsp;';
+    const col_t = ECOLS[T[ti].e], col_b = ECOLS[B[bi].e];
+    return `<table style="width:100%;border-collapse:collapse;table-layout:fixed">
+      <tr><td style="background:#f5f5f3;border-bottom:0.5px solid #bbb;text-align:center;padding:6px 4px;font-size:11px;font-weight:600;color:#555">${label}</td></tr>
+      <tr><td style="border-bottom:0.5px solid #bbb">${troncCell(ti, DT, false)}</td></tr>
+      <tr><td style="border-bottom:0.5px solid #bbb">${branchCell(bi)}</td></tr>
+      <tr><td style="border-bottom:0.5px solid #bbb">${hsCell(bi, DT, false)}</td></tr>
+      <tr><td style="border-bottom:0.5px solid #bbb"><div class="cell-nayin">${nayin(ti, bi)}</div></td></tr>
+      <tr><td><div class="cell-stars">${starsHTML}</div></td></tr>
+    </table>`;
+  }
+  const curIdx = lps.findIndex((lp,i) => NOWMS >= lp.ms && NOWMS < ((lps[i+1]||{ms:lpEnd}).ms));
+  let selLP = curIdx, selYear = cy;
+  const sideTitle = t => `<div style="background:#f5f5f3;border-bottom:1.5px solid #bbb;text-align:center;padding:6px 4px;font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.05em">${t}</div>`;
+  function lpRange(i){
+    const a=lps[i].sy, b=(lps[i+1]?lps[i+1].sy:new Date(lpEnd).getUTCFullYear());
+    return a+' – '+b;
+  }
+  // ── Exploration en cascade : dayun > annee > mois > jour > heure ──
+  let selMonth=null,selDay=null,selHour=null;
+  const MOIS_AB=['','janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
+  const HRANGE=b=>{const s=(b===0)?23:(2*b-1);return String(s).padStart(2,'0')+'h – '+String((s+2)%24).padStart(2,'0')+'h';};
+  function offAt(ms){const o=LOC.tz?zoneOffsetAt(LOC.tz,ms):null;return (o===null||o===undefined)?S.off:o;}
+  function locD(ms){return new Date(ms+offAt(ms)*60000);}
+  function miniCell(label,ti,bi,extra,cls){
+    const tC=ECOLS[T[ti].e],bC=ECOLS[B[bi].e];
+    return`<div class="day-cell ${cls||''}" ${extra||''}><div class="dc-n">${label}</div><div class="dc-gz"><span style="color:${tC}">${T[ti].c}</span><span style="color:${bC}">${B[bi].c}</span></div></div>`;
+  }
+  function jieEnd(Y,k){return (k===11)?jieMs(Y+1,0):jieMs(Y,k+1);}
+  function monthsOf(Y){const yt=ytf(Y),out=[];for(let k=0;k<12;k++){const b=(k+2)%12;out.push({k:k,b:b,t:getMonthTronc(yt,b),ms:jieMs(Y,k)});}return out;}
+  function daysOf(Y,k){
+    const s=jieMs(Y,k),e=(k===11)?jieMs(Y+1,0):jieMs(Y,k+1),o=offAt(s);
+    let A=new Date(s+o*60000),Bd=new Date(e+o*60000);
+    let cur=Date.UTC(A.getUTCFullYear(),A.getUTCMonth(),A.getUTCDate());
+    const end=Date.UTC(Bd.getUTCFullYear(),Bd.getUTCMonth(),Bd.getUTCDate());
+    const out=[];
+    while(cur<=end&&out.length<40){const D=new Date(cur),g=dayGZ(D.getUTCFullYear(),D.getUTCMonth()+1,D.getUTCDate());
+      out.push({key:cur,t:g.t,b:g.b,D:D});cur+=86400000;}
+    return out;
+  }
+  /* ── Sections en cascade ── */
+  function renderMonths(){
+    const sec=document.getElementById('pr-months');
+    if(selYear===null){sec.style.display='none';return;}
+    const ms=monthsOf(selYear);
+    document.getElementById('moTitle').textContent="de l'année "+selYear+", ouverte le "
+      +frDateH(locD(jieMs(selYear,0)))+" et clôturée le "+frDateH(locD(jieMs(selYear+1,0)));
+    document.getElementById('moGrid').innerHTML=ms.map((m,i)=>{
+      const D=locD(m.ms),E=locD(jieEnd(selYear,i));
+      return miniCell(D.getUTCDate()+' '+MOIS_AB[D.getUTCMonth()+1]+'/'+E.getUTCDate()+' '+MOIS_AB[E.getUTCMonth()+1],
+        m.t,m.b,'data-i="'+i+'" title="Cliquez pour afficher les jours de ce mois"','wide');}).join('');
+    sec.style.display='block';
+    document.querySelectorAll('#moGrid .day-cell').forEach((el,i)=>{el.onclick=function(){
+      selMonth=(selMonth&&selMonth.k===i)?null:{y:selYear,k:i,t:ms[i].t,b:ms[i].b,ms:ms[i].ms};
+      selDay=null;selHour=null;renderDays();renderHours();renderSides();markAll();};});
+  }
+  function renderDays(){
+    const sec=document.getElementById('pr-days');
+    if(!selMonth){sec.style.display='none';return;}
+    const ds=daysOf(selMonth.y,selMonth.k),D0=locD(selMonth.ms);
+    DAYSCACHE=ds;
+    document.getElementById('dyTitle').textContent='du mois ouvert le '+frDateH(D0)
+      +' et clôturé le '+frDateH(locD(jieEnd(selMonth.y,selMonth.k)));
+    document.getElementById('dyGrid').innerHTML=ds.map((d,i)=>miniCell(
+      d.D.getUTCDate()+' '+MOIS_AB[d.D.getUTCMonth()+1],d.t,d.b,
+      'data-i="'+i+'" title="Cliquez pour afficher les heures de ce jour"')).join('');
+    sec.style.display='block';
+    document.querySelectorAll('#dyGrid .day-cell').forEach((el,i)=>{el.onclick=function(){
+      selDay=(selDay&&selDay.key===ds[i].key)?null:ds[i];
+      selHour=null;renderHours();renderSides();markAll();};});
+  }
+  function renderHours(){
+    const sec=document.getElementById('pr-hours');
+    if(!selDay){sec.style.display='none';return;}
+    const hs=[];for(let b=0;b<12;b++)hs.push({b:b,t:htf(selDay.t,b)});
+    document.getElementById('hrTitle').textContent='de la journée du '+selDay.D.getUTCDate()+' '+MOIS_FR[selDay.D.getUTCMonth()+1].toLowerCase()+' '+selDay.D.getUTCFullYear();
+    document.getElementById('hrGrid').innerHTML=hs.map((h,i)=>miniCell(HRANGE(h.b),h.t,h.b,
+      'data-i="'+i+'" title="Cliquez pour afficher cette heure"')).join('');
+    sec.style.display='block';
+    document.querySelectorAll('#hrGrid .day-cell').forEach((el,i)=>{el.onclick=function(){
+      selHour=(selHour&&selHour.b===i)?null:hs[i];renderSides();markAll();};});
+  }
+  let DAYSCACHE=[];
+  /* ── Encadres a droite du theme ── */
+  function pillarTable(items){
+    const th=(s,now)=>`<td style="background:${now?'#e2e2de':'#f5f5f3'};text-align:center;padding:6px 4px;font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.04em">${s}</td>`;
+    let h='<table class="side-table"><colgroup>'+items.map(()=>'<col style="width:108px">').join('')+'</colgroup>';
+    h+='<tr>'+items.map(i=>th(i.title,i.now)).join('')+'</tr>';
+    h+='<tr>'+items.map(i=>`<td><div class="cell-data">${i.sub}</div></td>`).join('')+'</tr>';
+    h+='<tr>'+items.map(i=>`<td>${troncCell(i.t,DT,false)}</td>`).join('')+'</tr>';
+    h+='<tr>'+items.map(i=>`<td>${branchCell(i.b)}</td>`).join('')+'</tr>';
+    h+='<tr>'+items.map(i=>`<td>${hsCell(i.b,DT,false)}</td>`).join('')+'</tr>';
+    h+='<tr>'+items.map(i=>`<td><div class="cell-nayin">${nayin(i.t,i.b)}</div></td>`).join('')+'</tr>';
+    h+='<tr>'+items.map(i=>{const s=calcStars([{t:i.t,b:i.b}],DT,YB,DB,true)[0];
+      return`<td><div class="cell-stars">${s.length?s.join('<br>'):'&nbsp;'}</div></td>`;}).join('')+'</tr>';
+    return h+'</table>';
+  }
+  function renderSides(){
+    const dEl=document.getElementById('pr-curdayun');
+    if(selLP>=0&&lps[selLP]){
+      dEl.style.display='block';
+      dEl.innerHTML=pillarTable([{title:'Dayun',now:selLP===curIdx,sub:lpRange(selLP),t:lps[selLP].t,b:lps[selLP].b}]);
+    }else{dEl.style.display='none';dEl.innerHTML='';}
+    // ordre de la selection : annee, mois, jour, heure
+    const items=[{title:'Année',now:selYear===cy,sub:selYear,t:ytf(selYear),b:ybf(selYear)}];
+    if(selMonth){const D=locD(selMonth.ms);items.push({title:'Mois',sub:MOIS_FR[D.getUTCMonth()+1],t:selMonth.t,b:selMonth.b});}
+    if(selDay)items.push({title:'Jour',sub:selDay.D.getUTCDate(),t:selDay.t,b:selDay.b});
+    if(selHour)items.push({title:'Heure',sub:HRANGE(selHour.b),t:selHour.t,b:selHour.b});
+    document.getElementById('pr-curdate').innerHTML=pillarTable(items);
+  }
+  /* ── Etat visuel : encadre pour l'actuel, ambre pour la selection ── */
+  function markAll(){
+    ['#lpTopGrid .lp-col','#lpHeader > div'].forEach(s=>
+      document.querySelectorAll(s).forEach((el,i)=>{
+        el.classList.toggle('lp-cur',i===curIdx);
+        el.classList.toggle('lp-sel',i===selLP);}));
+    document.querySelectorAll('#lpYearsGrid .lp-years-col').forEach((el,i)=>{
+      el.classList.toggle('cur',i===curIdx);
+      el.classList.toggle('sel',i===selLP);});
+    document.querySelectorAll('#lpYearsGrid .lp-year-item').forEach(el=>{
+      el.classList.toggle('cur',+el.dataset.y===cy);
+      el.classList.toggle('sel',+el.dataset.y===selYear);});
+    document.querySelectorAll('#moGrid .day-cell').forEach((el,i)=>
+      el.classList.toggle('sel',!!selMonth&&selMonth.k===i));
+    document.querySelectorAll('#dyGrid .day-cell').forEach((el,i)=>
+      el.classList.toggle('sel',!!selDay&&!!DAYSCACHE[i]&&DAYSCACHE[i].key===selDay.key));
+    document.querySelectorAll('#hrGrid .day-cell').forEach((el,i)=>
+      el.classList.toggle('sel',!!selHour&&selHour.b===i));
+  }
+  /* Le dayun suit toujours l'annee choisie : la selection reste coherente */
+  function selectYear(yv,lpIdx){
+    selYear=yv;if(lpIdx>=0)selLP=lpIdx;
+    selMonth=null;selDay=null;selHour=null;
+    renderMonths();renderDays();renderHours();renderSides();markAll();
+  }
+  function selectDayun(i){
+    selLP=i;selYear=lps[i].sy;
+    selMonth=null;selDay=null;selHour=null;
+    renderMonths();renderDays();renderHours();renderSides();markAll();
+  }
+  document.getElementById('lpYearsGrid').innerHTML=lps.map((lp,li)=>{let html='<div class="lp-years-col">';const yEnd=(lps[li+1]?lps[li+1].sy-1:lp.sy+9);for(let ay=lp.sy;ay<=yEnd;ay++){const at=ytf(ay),ab=ybf(ay),cur=(ay===cy),tCY=ECOLS[T[at].e],bCY=ECOLS[B[ab].e];html+=`<div class="lp-year-item" data-y="${ay}" data-lp="${li}" title="Cliquez pour afficher cette année à côté du thème"><span class="lp-year-num">${ay}</span><div style="display:flex;align-items:baseline"><span style="font-size:13px;line-height:1;color:${tCY}">${T[at].c}</span><span style="font-size:13px;line-height:1;color:${bCY}">${B[ab].c}</span></div></div>`;}return html+'</div>';}).join('');
+  // Selection d'un dayun ou d'une annee
+  ['#lpTopGrid .lp-col','#lpHeader > div'].forEach(s=>
+    document.querySelectorAll(s).forEach((el,i)=>{el.onclick=function(){selectDayun(i);};}));
+  document.querySelectorAll('#lpYearsGrid .lp-year-item').forEach(el=>{
+    el.onclick=function(){selectYear(+el.dataset.y,+el.dataset.lp);};
+  });
+  // Le temporel reste masque jusqu'au clic sur le bouton
+  let TEMP_ON=false,TEMP_MEM=['none','none','none'];
+  function showTemporal(on){
+    const drill=['pr-months','pr-days','pr-hours'];
+    if(TEMP_ON&&!on)TEMP_MEM=drill.map(function(id){return document.getElementById(id).style.display;});
+    TEMP_ON=on;
+    ['pr-dayuns','pr-curdayun','pr-curdate','gap1'].forEach(function(id){
+      document.getElementById(id).style.display=on?'block':'none';});
+    drill.forEach(function(id,i){
+      document.getElementById(id).style.display=on?TEMP_MEM[i]:'none';});
+    document.getElementById('temporalWrap').style.display='flex';
+    document.getElementById('temporalResetBtn').style.display=on?'inline-flex':'none';
+    document.getElementById('temporalBtn').innerHTML=on
+      ?'Masquer le temporel &#8593;':'Afficher le temporel &#8595;';
+  }
+  document.getElementById('temporalResetBtn').onclick=function(){
+    selLP=(curIdx>=0?curIdx:0);
+    selYear=(curIdx>=0?cy:lps[0].sy);
+    selMonth=null;selDay=null;selHour=null;
+    ['pr-months','pr-days','pr-hours'].forEach(function(id){
+      document.getElementById(id).style.display='none';});
+    TEMP_MEM=['none','none','none'];
+    renderSides();markAll();
+    document.getElementById('pr-top').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  document.getElementById('temporalBtn').onclick=function(){
+    if(TEMP_ON){showTemporal(false);
+      document.getElementById('pr-top').scrollIntoView({behavior:'smooth',block:'start'});
+    }else{showTemporal(true);renderSides();markAll();
+      document.getElementById('pr-top').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  };
+  document.getElementById('pr-months').style.display='none';
+  document.getElementById('pr-days').style.display='none';
+  document.getElementById('pr-hours').style.display='none';
+  renderSides();markAll();showTemporal(false);
+
+  // Survol ou clic sur la case Heure : detail de l'heure solaire vraie
+  (function(){
+    const sec=document.getElementById('pr-tsv'),cells=document.querySelectorAll('.hsv-toggle');
+    sec.style.display='none';HSVPIN=false;
+    cells.forEach(function(el){
+      el.onmouseenter=function(){if(!HSVPIN)sec.style.display='block';};
+      el.onmouseleave=function(){if(!HSVPIN)sec.style.display='none';};
+      el.onclick=function(){HSVPIN=!HSVPIN;sec.style.display=HSVPIN?'block':'none';
+        if(HSVPIN)sec.scrollIntoView({block:'nearest',behavior:'smooth'});};
+    });
+  })();
+  const r=document.getElementById('result');r.style.height='auto';r.style.overflow='visible';r.style.margin='';r.style.padding='';r.style.display='block';document.getElementById('print-btn-wrap').style.display='flex';
+});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  ['yr','dy','hr','loc','latI','lonI','tzOff'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('mo').value='';document.getElementById('gd').value='';
+  LOC={name:'',lat:null,lon:null,tz:''};TZMANUAL=false;HSVPIN=false;
+  document.getElementById('locResults').style.display='none';
+  setGeoOpen(false);
+  ['result','print-btn-wrap'].forEach(function(id){document.getElementById(id).style.display='none';});
+  document.getElementById('formMsg').style.display='none';
+  document.getElementById('form-section').style.display='block';
+  refresh();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(window.parent!==window)window.parent.postMessage({type:'bazi-scroll-top'},'*');
+});
+
+</script>
+<script>
+(function(){
+  function sendH(){try{var h=document.body.scrollHeight+20;window.parent.postMessage({type:'bz-resize',height:h},'*');}catch(e){}}
+  sendH();setTimeout(sendH,500);setTimeout(sendH,1500);
+  if(window.MutationObserver){new MutationObserver(function(){setTimeout(sendH,100);}).observe(document.body,{childList:true,subtree:true});}
+})();
+</script>
+</body>
+</html>
