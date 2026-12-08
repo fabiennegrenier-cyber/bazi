@@ -40,12 +40,17 @@ body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color
 .btn{padding:8px 32px;background:#fff;border:0.5px solid #888;border-radius:6px;font-size:13px;font-weight:500;color:#222;cursor:pointer}
 .btn:hover{background:#f0f0ee}
 
+/* Tableau thème et piliers sélectionnés : une seule table, pour des lignes et des cadres alignés */
+.bz{border-collapse:separate;border-spacing:0;table-layout:fixed}
+.bz td{padding:0;vertical-align:middle;border-right:0.5px solid #bbb;border-bottom:0.5px solid #bbb;background:#fff}
+.bz td.gap{border:none!important;background:transparent!important}
+.bz td.bt{border-top:1.5px solid #888}.bz td.bb{border-bottom:1.5px solid #888}
+.bz td.bl{border-left:1.5px solid #888}.bz td.br{border-right:1.5px solid #888}
+.bz td.ctl{border-top-left-radius:4px}.bz td.ctr{border-top-right-radius:4px}
+.bz td.cbl{border-bottom-left-radius:4px}.bz td.cbr{border-bottom-right-radius:4px}
+.bz td.hd{background:#f5f5f3}.bz td.hd.now{background:#e2e2de}
+.bz .cell-header{background:transparent}
 /* Tableau thème */
-.bazi-wrap{border:1.5px solid #888;border-radius:4px;overflow:hidden;display:inline-block}
-.bazi-table{border-collapse:collapse;table-layout:fixed;width:550px}
-.side-table{border-collapse:collapse;table-layout:fixed}
-.side-table td{border:0.5px solid #bbb;padding:0;vertical-align:middle}
-.bazi-table td{border:0.5px solid #bbb;padding:0;vertical-align:middle}
 .row-label{font-size:11px;color:#555;text-align:center;vertical-align:middle;padding:6px 8px;background:#f5f5f3;width:118px;border-right:1.5px solid #888 !important;line-height:1.4;text-transform:uppercase;letter-spacing:.03em;font-weight:500}
 .col-pilier{text-align:center}
 .cell-header{font-size:11px;color:#555;padding:6px 4px;background:#f5f5f3;text-align:center;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
@@ -54,9 +59,15 @@ body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color
 .hsv-toggle span{border-bottom:1px dotted #999}
 .hsv-toggle:hover span{border-bottom-color:#333;color:#000}
 .cell-tronc{display:flex;flex-direction:column;align-items:center;padding:8px 4px 6px;gap:2px}
-.cell-god{font-size:11px;color:#555;min-height:11px}
-.hs-god{font-size:10px;color:#555}
+.cell-god{font-size:11px;color:#555;min-height:11px;line-height:1.25}
+.hs-god{font-size:11px;color:#555;line-height:1.25}
 .cell-god,.hs-god{color:#555!important}
+/* Binome : deite, element, nom du tronc, nom de la branche, troncs caches -> une seule taille.
+   Theme et piliers selectionnes : 11px ; grandes periodes : une taille en dessous */
+.bz .cell-god,.bz .tc-fr,.bz .tc-py,.bz .br-py,.bz .hs-fr,.bz .hs-god{font-size:11px!important}
+.lp-col .cell-god,.lp-col .lt-fr,.lp-col .lt-py,.lp-col .lb-py,.lp-col .hs-fr,.lp-col .hs-god{font-size:10px!important}
+#mainTitle{font-size:19px;margin-bottom:34px!important}
+#pr-dayuns{margin-top:40px}
 .cell-hs{display:flex;flex-direction:column;align-items:center;padding:5px 4px;gap:0}
 .hs-slot{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:62px;justify-content:flex-start;padding-top:3px}
 .cell-stars{font-size:11px;color:#444;padding:5px 4px;text-align:center;line-height:1.6}
@@ -160,58 +171,89 @@ body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color
 #tzOff{flex:0 0 74px;width:74px}
 .tz-note{font-size:10px;color:#777;padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tz-note u{cursor:pointer}
+#tsvDiv{display:inline-block;border:1.5px solid #888;border-radius:4px;padding:12px 20px;text-align:left;background:#fff}
 .tsv-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:12px;text-align:left;max-width:540px}
 .tsv-k{color:#555}
 .tsv-v{color:#222;font-weight:500}
 .tsv-hl{font-size:14px!important;font-weight:600;padding-top:4px;color:#222}
 .tsv-warn{font-size:11px;color:#a33;margin-top:8px;max-width:540px;text-align:left}
+@page{size:A4 portrait;margin:6mm 8mm 7mm}
 @media print{
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  #form-section,#print-btn-wrap,#pr-row2,.credits,#temporalWrap,.hint-line,.intro-line{display:none!important}
+  #form-section,#print-btn-wrap,#pr-row2,.credits,#temporalWrap,.hint-line,.intro-line,#pr-tsv{display:none!important}
   .print-footer{display:block!important;position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:7px;color:#555;border-top:0.5px solid #ccc;padding:2px 0;background:#fff}
-  body{background:#fff!important;padding:0!important}
-  .app{padding:2mm!important}
-  .section{border:none!important;background:#fff!important;padding:2px 0!important;margin-bottom:4px!important;text-align:left!important}
-  .sec-title{font-size:9px!important;margin-bottom:3px!important}
+  body{background:#fff!important;padding:0 0 14px!important}
+  .app{padding:0!important;max-width:none!important}
+  .section{border:none!important;background:#fff!important;padding:0!important;margin:0 0 5px!important;text-align:left!important}
+  .section,.lp-years-wrap,.day-grid{break-inside:avoid}
   #result{display:block!important}
-  #pr-top{padding:0!important;text-align:left!important}
-  #pr-main-row{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:0!important}
-  #pr-theme{flex:0 0 auto!important}
-  #pr-curdayun,#pr-curdate{width:auto!important;flex:0 0 auto!important;border:0.5px solid #888!important}
-  .bazi-table,.side-table{width:auto!important}
-  .bazi-table col,.side-table col{width:66px!important}
-  .bazi-table col:first-child{width:78px!important}
-  .side-gap{flex:0 0 8px!important;min-width:8px!important}
-  .bazi-wrap{border:0.5px solid #aaa!important}
-  .bazi-table td{border:0.5px solid #ccc!important}
-  .row-label{background:#f0f0f0!important;font-size:8px!important;width:75px!important;padding:2px 3px!important}
-  .cell-header{background:#f0f0f0!important;font-size:8px!important;padding:2px!important}
-  .cell-data{font-size:8px!important;padding:2px!important}
-  .cell-tronc{padding:3px 2px!important}
-  .cell-god{font-size:7px!important;min-height:9px!important}
-  .hs-slot{min-height:44px!important}
-  .cell-stars,.cell-nayin{font-size:7px!important;padding:2px!important}
+  #pr-top{padding:0!important}
+  #pr-main-row{overflow:visible!important;justify-content:center!important;padding:0!important}
+
+  /* Titres : tous a la taille de « Annees » */
+  .sec-title,.lp-years-title{font-size:12px!important;font-weight:600!important;color:#444!important;letter-spacing:.06em!important;margin:0 0 4px!important}
+  #mainTitle{text-align:center!important;font-size:16px!important;margin-bottom:16px!important}
+  #pr-dayuns{margin-top:22px!important}
+  .lp-years-title{margin-top:6px!important}
+  .drill-sub,#lpNote{font-size:9px!important;font-weight:400!important}
+
+  /* Theme et piliers selectionnes */
+  .bz{width:var(--wp)!important}
+  .bz col.c-lbl{width:86px!important}.bz col.c-p{width:68px!important}
+  .bz col.c-gap{width:8px!important}.bz col.c-fill{width:0!important}
+  .row-label{font-size:10px!important;padding:2px 3px!important;line-height:1.25!important}
+  .cell-header,.bz tr.r0 td.row-label{font-size:10px!important;font-weight:600!important;padding:3px 2px!important;letter-spacing:.03em!important}
+  .cell-data{font-size:9px!important;padding:2px!important}
+  .cell-tronc{padding:2px 2px 3px!important;gap:0!important}
+  .tc-fr,.tc-py{white-space:nowrap}
+  .tc-ch,.br-ch{font-size:22px!important;margin:1px 0!important}
+  .br-cell{padding:3px 2px!important;gap:0!important}
+  .br-py{font-size:9px!important}.br-an{font-size:8px!important}
+  .cell-hs{padding:2px!important}
+  .hs-slot{min-height:0!important;padding:0 0 1px!important}
+  .hs-ch{font-size:14px!important;line-height:1.1!important}
+  .hs-fr{white-space:nowrap}
+  .cell-stars,.cell-nayin{font-size:8px!important;padding:2px!important;line-height:1.3!important}
+
+  /* Deites : meme taille partout, lisible */
+  .cell-god,.hs-god{min-height:0!important;white-space:nowrap;color:#333!important}
+  .bz .cell-god,.bz .tc-fr,.bz .tc-py,.bz .br-py,.bz .hs-fr,.bz .hs-god{font-size:9px!important}
+  .lp-col .cell-god,.lp-col .lt-fr,.lp-col .lt-py,.lp-col .lb-py,.lp-col .hs-fr,.lp-col .hs-god{font-size:8px!important}
+
+  /* Grandes periodes */
+  .dayuns-outer{overflow:visible!important}
+  .dayuns-inner{min-width:0!important;width:100%!important}
+  .lp-wrap,.lp-years-wrap{border:1px solid #888!important}
+  .lp-header-row>div{font-size:7.5px!important;padding:2px 0!important;white-space:nowrap;letter-spacing:-.01em}
+  .lp-start{font-size:7px!important}
+  .lp-tronc,.lp-branch{padding:2px 1px!important;gap:0!important}
+  .lb-an{font-size:7px!important}
+  .lt-ch,.lb-ch{font-size:15px!important;margin:1px 0!important}
+  .lp-hs{padding:1px!important}.lp-hs-slot{min-height:0!important;padding:1px 0!important}
+  .lp-hs .hs-ch{font-size:11px!important}
+  .lp-stars-cell,.lp-nayin-cell{font-size:7px!important;padding:1px!important;line-height:1.3!important}
+
+  /* Annees */
+  .lp-years-col{padding:1px 2px!important;gap:0!important}
+  .lp-year-item{padding:0!important;line-height:1!important}
+  .lp-year-item .ly-ch{line-height:1!important}
+  .lp-year-num{font-size:8px!important;width:24px!important}
+  .ly-ch{font-size:9.5px!important}
+
+  /* Mois, jours, heures */
+  .day-grid{gap:2px!important}
+  .day-cell{width:40px!important;padding:1px!important}
+  .day-cell.wide{width:56px!important}
+  .day-cell .dc-n{font-size:7px!important;line-height:1.1!important}
+  .day-cell .dc-gz{font-size:11px!important;margin-top:0!important}
+
+  /* Couleurs de selection */
   .e-bg{background:#ddd!important}
   .lp-col.lp-cur{background:#ededea!important}
   .lp-year-item.cur{background:#d8d8d3!important}
   .lp-years-col.cur{background:#ededea!important}
   .lp-years-col.sel,.lp-col.lp-sel{background:#f4e6c8!important}
   .lp-year-item.sel{background:#e5cf9c!important}
-  .dayuns-outer{overflow:visible!important}
-  .dayuns-inner{min-width:0!important;width:100%!important}
-  .lp-wrap,.lp-years-wrap{border:0.5px solid #aaa!important}
-  .lp-header-row>div{font-size:7px!important;padding:2px!important}
-  .lp-start{font-size:6px!important}
-  .lp-stars-cell,.lp-nayin-cell{font-size:6px!important;padding:1px!important}
-  .lp-years-col{padding:2px!important;gap:1px!important}
-  .lp-year-num{font-size:6px!important;width:20px!important}
-  #pr-tsv{display:block!important;page-break-inside:avoid}
-  #pr-main-row{overflow-x:visible!important}
-  .day-cell{width:40px!important;padding:2px 1px!important}
-  .day-cell .dc-gz{font-size:11px!important}
-  .tsv-grid{font-size:8px!important;gap:1px 10px!important;max-width:none!important}
-  .tsv-hl{font-size:9px!important;padding-top:2px!important}
-  .tsv-warn{font-size:7px!important;margin-top:3px!important}
 }
 </style>
 </head>
@@ -240,17 +282,13 @@ body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color
 </div>
 <div id="result" style="display:none;height:0;overflow:hidden;margin:0;padding:0">
   <div class="section" id="pr-top" style="text-align:left">
-    <div class="sec-title" style="text-align:center">Les Quatre Piliers 四柱</div>
+    <div class="sec-title" id="mainTitle" style="text-align:center">Vos Quatre Piliers 四柱</div>
     <div id="pr-main-row" style="display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:0;width:100%;overflow-x:auto;padding-bottom:4px">
-      <div id="pr-theme" style="flex:0 0 auto;min-width:0"><div class="bazi-wrap" style="display:inline-block"><table class="bazi-table" id="baziTable"></table></div></div>
-      <div class="side-gap" id="gap1" style="flex:0 0 20px;min-width:20px"></div>
-      <div id="pr-curdayun" style="border:1.5px solid #888;border-radius:4px;overflow:hidden;background:#fff;width:108px;flex:0 0 108px"></div>
-      <div style="flex:0 0 20px;min-width:20px"></div>
-      <div id="pr-curdate" style="border:1.5px solid #888;border-radius:4px;overflow:hidden;background:#fff;flex:0 0 auto;width:432px"></div>
+      <div id="pr-theme" style="flex:0 0 auto;min-width:0"><table class="bz" id="baziTable"></table></div>
     </div>
     <div id="temporalWrap" style="display:none"><button type="button" class="btn-sec" id="temporalBtn">Afficher le temporel &#8595;</button><button type="button" class="btn-sec" id="temporalResetBtn" style="display:none">Réinitialiser le temporel</button></div>
   </div>
-  <div class="section" id="pr-tsv" style="text-align:left;display:none"><div class="sec-title">Heure solaire vraie ☉</div><div id="tsvDiv"></div></div>
+  <div class="section" id="pr-tsv" style="text-align:center;display:none"><div class="sec-title">Heure solaire vraie ☉</div><div id="tsvDiv"></div></div>
   <div class="section" id="pr-dayuns">
     <div class="intro-line">Le dayun et l'année en cours s'affichent par défaut à côté du thème. Vous pouvez modifier cet affichage en cliquant dans les tableaux ci-dessous. Une fois l'année choisie, vous pourrez sélectionner un mois, un jour et une heure.</div>
     <div class="sec-title">Grandes Périodes 大运<span id="lpNote" style="text-transform:none;letter-spacing:0"></span></div>
@@ -318,7 +356,8 @@ const B=[
 ];
 const NY=['Or dans la mer','Or dans la mer','Feu de la fournaise','Feu de la fournaise','Bois de la forêt','Bois de la forêt','Terre bord de route','Terre bord de route','Or tranchant','Or tranchant','Feu sur la montagne','Feu sur la montagne','Eau fond du ravin','Eau fond du ravin','Terre du sommet','Terre du sommet','Métal blanc en fusion','Métal blanc en fusion','Bois du saule','Bois du saule','Eau de source','Eau de source','Terre du toit','Terre du toit','Feu de la foudre','Feu de la foudre','Bois de pin','Bois de pin','Eau courante','Eau courante','Or dans le sable','Or dans le sable','Feu sur la pente','Feu sur la pente','Bois des plaines','Bois des plaines','Terre du mur','Terre du mur','Or en feuille','Or en feuille','Feu de la lampe','Feu de la lampe','Eau Voie Lactée','Eau Voie Lactée','Grande terre','Grande terre','Or des épingles','Or des épingles','Bois du mûrier','Bois du mûrier','Eau de la rivière','Eau de la rivière','Terre de sable','Terre de sable','Feu céleste','Feu céleste','Bois de grenadier','Bois de grenadier','Eau de l\'océan','Eau de l\'océan'];
 const TGN=['Parallèle','Parallèle','Production','Production','Richesse','Richesse','Pouvoir','Pouvoir','Ressource','Ressource'];
-const TGA=[' ↑',' ↓',' ↑',' ↓',' ↑',' ↓',' ↑',' ↓',' ↑',' ↓'];
+/* Annexe 19 : meme polarite que le MdJ -> Parallele et Production montent, Richesse, Pouvoir et Ressource descendent ; polarite opposee -> l'inverse */
+const TGA=[' ↑',' ↓',' ↑',' ↓',' ↓',' ↑',' ↓',' ↑',' ↓',' ↑'];
 function tgL(i){return i<0?'':TGN[i]+TGA[i]}
 const NTB={0:[1,7],1:[0,8],2:[11,9],3:[11,9],4:[1,7],5:[0,8],6:[1,7],7:[2,6],8:[3,5],9:[3,5]};
 const LU=[2,3,5,6,5,6,8,9,11,0],EP=[3,2,6,5,6,5,9,8,0,11],WC=[5,6,8,9,8,9,11,0,2,3],JY=[4,5,7,8,7,8,10,11,1,2];
@@ -334,9 +373,11 @@ function dayGZ(y,mo,d){const diff=Math.round((new Date(y,mo-1,d)-AD)/86400000);r
 function hbf(h){if(h===23||h===0)return 0;return Math.floor((h+1)/2)%12;}
 function htf(dt,hb){return([0,2,4,6,8][dt%5]+hb)%10}
 function nayin(ti,bi){return NY[(((6*ti-5*bi)%60)+60)%60]||''}
-function hsCell(bi,dm,small){const hs=B[bi].hs,sc=small?'lp-hs-slot':'hs-slot',cc=small?'lp-hs':'cell-hs',fsC=small?'14px':'22px',fsE=small?'8px':'11px',fsG=small?'8px':'11px';let html=`<div class="${cc}">`;for(let i=0;i<3;i++){html+=`<div class="${sc}">`;if(i<hs.length){const hi=hs[i],col=ECOLS[T[hi].e],g=getTG(dm,hi);html+=`<div style="font-size:${fsC};color:${col}">${T[hi].c}</div><div style="font-size:${fsE};font-weight:500;color:${col}">${T[hi].fr}</div><div class="hs-god" style="font-size:${fsG}">${tgL(g)}</div>`;}html+=`</div>`;}return html+`</div>`;}
-function troncCell(ti,dm,isDM){const god=isDM?'MdJ':tgL(getTG(dm,ti)),col=ECOLS[T[ti].e];return`<div class="cell-tronc"><div class="cell-god">${god}</div><div style="font-size:11px;font-weight:500;color:${col}">${T[ti].fr}</div><div style="font-size:11px;color:${col}">${T[ti].p}</div><div style="font-size:30px;line-height:1;margin:2px 0;color:${col}">${T[ti].c}</div></div>`;}
-function branchCell(bi){const col=ECOLS[B[bi].e];return`<div style="display:flex;flex-direction:column;align-items:center;padding:8px 4px 6px;gap:2px"><div style="font-size:30px;line-height:1;margin:2px 0;color:${col}">${B[bi].c}</div><div style="font-size:11px;color:${col};text-transform:uppercase;letter-spacing:.04em;font-weight:500">${B[bi].p}</div><div style="font-size:10px;color:${col};text-transform:lowercase">${B[bi].a}</div></div>`;}
+function hsCell(bi,dm,small){const hs=B[bi].hs,sc=small?'lp-hs-slot':'hs-slot',cc=small?'lp-hs':'cell-hs',fsC=small?'14px':'22px',fsE=small?'8px':'11px';let html=`<div class="${cc}">`;for(let i=0;i<3;i++){html+=`<div class="${sc}">`;if(i<hs.length){const hi=hs[i],col=ECOLS[T[hi].e],g=getTG(dm,hi);html+=`<div class="hs-ch" style="font-size:${fsC};color:${col}">${T[hi].c}</div><div class="hs-fr" style="font-size:${fsE};font-weight:500;color:${col}">${T[hi].fr}</div><div class="hs-god">${tgL(g)}</div>`;}html+=`</div>`;}return html+`</div>`;}
+function troncCell(ti,dm,isDM){const god=isDM?'MdJ':tgL(getTG(dm,ti)),col=ECOLS[T[ti].e];return`<div class="cell-tronc"><div class="cell-god">${god}</div><div class="tc-fr" style="font-size:11px;font-weight:500;color:${col}">${T[ti].fr}</div><div class="tc-py" style="font-size:11px;color:${col}">${T[ti].p}</div><div class="tc-ch" style="font-size:30px;line-height:1;margin:2px 0;color:${col}">${T[ti].c}</div></div>`;}
+function branchCell(bi){const col=ECOLS[B[bi].e];return`<div class="br-cell" style="display:flex;flex-direction:column;align-items:center;padding:8px 4px 6px;gap:2px"><div class="br-ch" style="font-size:30px;line-height:1;margin:2px 0;color:${col}">${B[bi].c}</div><div class="br-py" style="font-size:11px;color:${col};text-transform:uppercase;letter-spacing:.04em;font-weight:500">${B[bi].p}</div><div class="br-an" style="font-size:10px;color:${col};text-transform:lowercase">${B[bi].a}</div></div>`;}
+/* Largeurs de colonnes a l'impression (px) : libelles, piliers, intervalle */
+const PW={lbl:86,p:68,gap:8};
 function lbl(t){const p=t.trim().split(' ');if(p.length>=2){const m=Math.ceil(p.length/2);return p.slice(0,m).join(' ')+'<br>'+p.slice(m).join(' ');}return t;}
 
 
@@ -516,18 +557,19 @@ function solarTime(y,mo,d,h,mi,lon,zone,manualOff){
 }
 
 /* ---- Recherche du lieu : Open-Meteo, repli API Adresse (France) ---- */
+let GEO_REACHED=false;
 async function geoSearch(q){
-  const out=[];
+  const out=[];GEO_REACHED=false;
   try{
     const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language=fr&format=json&name='+encodeURIComponent(q));
-    if(r.ok){const j=await r.json();(j.results||[]).forEach(x=>out.push({
+    if(r.ok){GEO_REACHED=true;const j=await r.json();(j.results||[]).forEach(x=>out.push({
       name:x.name,adm:[x.admin1,x.country].filter(Boolean).join(', '),
       lat:x.latitude,lon:x.longitude,tz:x.timezone||''}));}
   }catch(e){}
   if(out.length)return out;
   try{
     const r=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=8&q='+encodeURIComponent(q));
-    if(r.ok){const j=await r.json();(j.features||[]).forEach(f=>{
+    if(r.ok){GEO_REACHED=true;const j=await r.json();(j.features||[]).forEach(f=>{
       const pr=f.properties||{},co=(f.geometry||{}).coordinates||[];
       out.push({name:pr.city||pr.name||q,adm:(pr.context?pr.context+' · ':'')+'France',
         lat:co[1],lon:co[0],tz:'Europe/Paris'});});}
@@ -621,7 +663,11 @@ function setGeoOpen(open){
       show('<div class="loc-msg">Recherche…</div>');
       const res=await geoSearch(q);
       if(my!==seq)return;
-      if(!res.length){show('<div class="loc-msg">Aucun résultat — saisissez la latitude et la longitude à la main.</div>');return;}
+      if(!res.length){
+        show(GEO_REACHED
+          ?'<div class="loc-msg">Aucune ville trouvée — vérifiez l\'orthographe, ou saisissez la latitude et la longitude ci-dessous.</div>'
+          :'<div class="loc-msg">Recherche de ville indisponible (pas d\'accès internet depuis cette page) — saisissez la latitude, la longitude et le décalage horaire ci-dessous.</div>');
+        setGeoOpen(true);return;}
       box.innerHTML='';
       res.forEach(function(r){
         const div=document.createElement('div');
@@ -734,14 +780,19 @@ document.getElementById('calcBtn').addEventListener('click',function(){
   const hLbl=`${String(sH).padStart(2,'0')}:${String(sMn).padStart(2,'0')}`;
   const pillars=[{label:'Heure 時',t:HT,b:HB,data:hLbl+' HSV'},{label:'Jour 日',t:DT,b:DB,data:`${sD}`},{label:'Mois 月',t:MT,b:MB,data:MOIS_FR[sM]},{label:'Année 年',t:YT,b:YB,data:`${byr}`}];
   const st=calcStars(pillars,DT,YB,DB,false);
-  const row=(lb,cells)=>`<tr><td class="row-label">${lbl(lb)}</td>${cells.map(c=>`<td class="col-pilier">${c}</td>`).join('')}</tr>`;
-  const HSVTIP='Afficher le détail de l\'heure solaire vraie';
-  document.getElementById('baziTable').innerHTML=`<colgroup><col style="width:118px"><col style="width:108px"><col style="width:108px"><col style="width:108px"><col style="width:108px"></colgroup>`+row('Piliers',pillars.map((p,i)=>i===0?`<div class="cell-header hsv-toggle" title="${HSVTIP}"><span>${p.label}</span></div>`:`<div class="cell-header">${p.label}</div>`))+row('Date',pillars.map((p,i)=>i===0?`<div class="cell-data hsv-toggle" title="${HSVTIP}"><span>${p.data}</span></div>`:`<div class="cell-data">${p.data}</div>`))+row('Troncs célestes',pillars.map((p,i)=>troncCell(p.t,DT,i===1)))+row('Branches terrestres',pillars.map(p=>branchCell(p.b)))+row('Troncs cachés',pillars.map(p=>hsCell(p.b,DT,false)))+row('Nayins',pillars.map(p=>`<div class="cell-nayin">${nayin(p.t,p.b)}</div>`))+row('Étoiles',st.map(s=>`<div class="cell-stars">${s.length?s.join('<br>'):'&nbsp;'}</div>`));
+  const HSVTIP='Cliquez pour afficher ou masquer le détail de l\'heure solaire vraie';
+  const LABELS=['Piliers','Date','Troncs célestes','Branches terrestres','Troncs cachés','Nayins','Étoiles'].map(lbl);
+  const THEMECOLS=pillars.map((p,i)=>({cells:[
+    i===0?`<div class="cell-header hsv-toggle" title="${HSVTIP}"><span>${p.label}</span></div>`:`<div class="cell-header">${p.label}</div>`,
+    i===0?`<div class="cell-data hsv-toggle" title="${HSVTIP}"><span>${p.data}</span></div>`:`<div class="cell-data">${p.data}</div>`,
+    troncCell(p.t,DT,i===1),branchCell(p.b),hsCell(p.b,DT,false),
+    `<div class="cell-nayin">${nayin(p.t,p.b)}</div>`,
+    `<div class="cell-stars">${st[i].length?st[i].join('<br>'):'&nbsp;'}</div>`]}));
   const allP=[{t:YT,b:YB},{t:MT,b:MB},{t:DT,b:DB},{t:HT,b:HB}],dmE=T[DT].e,dmC=ECOLS[dmE];
   const sup={Bois:'Eau',Feu:'Bois',Terre:'Feu',Métal:'Terre',Eau:'Métal'},sn=['Hiver','Hiver','Printemps','Printemps','Printemps','Été','Été','Été','Automne','Automne','Automne','Hiver'];
   let sc2=0;if(B[MB].e===dmE)sc2+=100;else if(sup[dmE]===B[MB].e)sc2+=60;allP.forEach(p=>{if(T[p.t].e===dmE||T[p.t].e===sup[dmE])sc2+=20;if(B[p.b].e===dmE||B[p.b].e===sup[dmE])sc2+=15;});sc2=Math.min(sc2,400);
   const sp2=Math.round(sc2/400*100),sl=sp2>60?'Fort':sp2>40?'Moyen':'Faible';
-  document.getElementById('dmDiv').innerHTML=`<div style="font-size:34px;color:${dmC}">${T[DT].c}</div><div class="dm-details"><div class="dm-name" style="color:${dmC}">${T[DT].fr} (${T[DT].p})</div><div class="dm-sub">Saison : ${sn[MB]} · Maître ${sl}</div><div class="sbar"><div class="sbar-fill" style="width:${sp2}%;background:${dmC}"></div></div></div>`;
+  document.getElementById('dmDiv').innerHTML=`<div style="font-size:34px;color:${dmC}">${T[DT].c}</div><div class="dm-details"><div class="dm-name" style="color:${dmC}">${T[DT].fr} (${T[DT].p})</div><div class="dm-sub">Saison : ${sn[MB]}</div><div class="sbar"><div class="sbar-fill" style="width:${sp2}%;background:${dmC}"></div></div></div>`;
   const eS={Bois:0,Feu:0,Terre:0,Métal:0,Eau:0};allP.forEach(p=>{eS[T[p.t].e]+=20;eS[B[p.b].e]+=15;B[p.b].hs.forEach(hi=>{eS[T[hi].e]+=5;});});
   const tot=Object.values(eS).reduce((a,b)=>a+b,0);
   const g2={Bois:'Feu',Feu:'Terre',Terre:'Métal',Métal:'Eau',Eau:'Bois'},c2={Bois:'Terre',Feu:'Métal',Terre:'Eau',Métal:'Bois',Eau:'Feu'},cb2={Terre:'Bois',Métal:'Feu',Eau:'Terre',Bois:'Métal',Feu:'Eau'},gb2={Feu:'Bois',Terre:'Feu',Métal:'Terre',Eau:'Métal',Bois:'Eau'};
@@ -777,7 +828,7 @@ document.getElementById('calcBtn').addEventListener('click',function(){
   }
   const cy=new Date().getFullYear(),NOWMS=Date.now(),lpst=calcStars(lps,DT,YB,DB,true);
   document.getElementById('lpHeader').innerHTML=lps.map(lp=>`<div title="Cliquez pour afficher ce dayun à côté du thème">${lp.dateLbl}<span class="lp-start">${lp.timeLbl}</span></div>`).join('');
-  document.getElementById('lpTopGrid').innerHTML=lps.map(lp=>{const tC=ECOLS[T[lp.t].e],bC=ECOLS[B[lp.b].e];return`<div class="lp-col"><div class="lp-tronc"><div style="font-size:9px;color:#555">${tgL(getTG(DT,lp.t))}</div><div style="font-size:8px;font-weight:500;color:${tC}">${T[lp.t].fr}</div><div style="font-size:9px;color:${tC}">${T[lp.t].p}</div><div style="font-size:20px;line-height:1;margin:2px 0;color:${tC}">${T[lp.t].c}</div></div><div class="lp-div"></div><div class="lp-branch"><div style="font-size:20px;line-height:1;margin:2px 0;color:${bC}">${B[lp.b].c}</div><div style="font-size:10px;color:${bC};text-transform:uppercase;letter-spacing:.04em;font-weight:500">${B[lp.b].p}</div><div style="font-size:9px;color:${bC};text-transform:lowercase">${B[lp.b].a}</div></div><div class="lp-div" style="opacity:.5"></div>${hsCell(lp.b,DT,true)}</div>`;}).join('');
+  document.getElementById('lpTopGrid').innerHTML=lps.map(lp=>{const tC=ECOLS[T[lp.t].e],bC=ECOLS[B[lp.b].e];return`<div class="lp-col"><div class="lp-tronc"><div class="cell-god">${tgL(getTG(DT,lp.t))}</div><div class="lt-fr" style="font-size:8px;font-weight:500;color:${tC}">${T[lp.t].fr}</div><div class="lt-py" style="font-size:9px;color:${tC}">${T[lp.t].p}</div><div class="lt-ch" style="font-size:20px;line-height:1;margin:2px 0;color:${tC}">${T[lp.t].c}</div></div><div class="lp-div"></div><div class="lp-branch"><div class="lb-ch" style="font-size:20px;line-height:1;margin:2px 0;color:${bC}">${B[lp.b].c}</div><div class="lb-py" style="font-size:10px;color:${bC};text-transform:uppercase;letter-spacing:.04em;font-weight:500">${B[lp.b].p}</div><div class="lb-an" style="font-size:9px;color:${bC};text-transform:lowercase">${B[lp.b].a}</div></div><div class="lp-div" style="opacity:.5"></div>${hsCell(lp.b,DT,true)}</div>`;}).join('');
   document.getElementById('lpStarsRow').innerHTML=lpst.map(s=>`<div class="lp-stars-cell">${s.length?s.join('<br>'):'&nbsp;'}</div>`).join('');
   document.getElementById('lpNayinRow').innerHTML=lps.map(lp=>`<div class="lp-nayin-cell">${nayin(lp.t,lp.b)}</div>`).join('');
   // Colonne latérale : même structure que le tableau thème
@@ -866,32 +917,61 @@ document.getElementById('calcBtn').addEventListener('click',function(){
       selHour=(selHour&&selHour.b===i)?null:hs[i];renderSides();markAll();};});
   }
   let DAYSCACHE=[];
-  /* ── Encadres a droite du theme ── */
-  function pillarTable(items){
-    const th=(s,now)=>`<td style="background:${now?'#e2e2de':'#f5f5f3'};text-align:center;padding:6px 4px;font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.04em">${s}</td>`;
-    let h='<table class="side-table"><colgroup>'+items.map(()=>'<col style="width:108px">').join('')+'</colgroup>';
-    h+='<tr>'+items.map(i=>th(i.title,i.now)).join('')+'</tr>';
-    h+='<tr>'+items.map(i=>`<td><div class="cell-data">${i.sub}</div></td>`).join('')+'</tr>';
-    h+='<tr>'+items.map(i=>`<td>${troncCell(i.t,DT,false)}</td>`).join('')+'</tr>';
-    h+='<tr>'+items.map(i=>`<td>${branchCell(i.b)}</td>`).join('')+'</tr>';
-    h+='<tr>'+items.map(i=>`<td>${hsCell(i.b,DT,false)}</td>`).join('')+'</tr>';
-    h+='<tr>'+items.map(i=>`<td><div class="cell-nayin">${nayin(i.t,i.b)}</div></td>`).join('')+'</tr>';
-    h+='<tr>'+items.map(i=>{const s=calcStars([{t:i.t,b:i.b}],DT,YB,DB,true)[0];
-      return`<td><div class="cell-stars">${s.length?s.join('<br>'):'&nbsp;'}</div></td>`;}).join('')+'</tr>';
-    return h+'</table>';
+  /* ── Thème et piliers sélectionnés : une seule table ── */
+  function sideCol(title,now,sub,t,b){
+    const s=calcStars([{t:t,b:b}],DT,YB,DB,true)[0];
+    return{now:now,cells:[`<div class="cell-header">${title}</div>`,`<div class="cell-data">${sub}</div>`,
+      troncCell(t,DT,false),branchCell(b),hsCell(b,DT,false),
+      `<div class="cell-nayin">${nayin(t,b)}</div>`,
+      `<div class="cell-stars">${s.length?s.join('<br>'):'&nbsp;'}</div>`]};
+  }
+  function buildMain(blocks,reserve){
+    const NR=7,rows=Array.from({length:NR},()=>'');let cols='',w=0,wp=0;
+    blocks.forEach((bk,bi)=>{
+      if(bi>0){cols+='<col class="c-gap" style="width:20px">';w+=20;wp+=PW.gap;
+        for(let r=0;r<NR;r++)rows[r]+='<td class="gap"></td>';}
+      const all=(bk.lbl?[{lbl:true,cells:LABELS}]:[]).concat(bk.cols),n=all.length;
+      all.forEach((col,ci)=>{
+        const isL=!!col.lbl;
+        cols+=`<col class="${isL?'c-lbl':'c-p'}" style="width:${isL?118:108}px">`;w+=isL?118:108;wp+=isL?PW.lbl:PW.p;
+        for(let r=0;r<NR;r++){
+          const cl=[isL?'row-label':'col-pilier'];
+          if(r===0){cl.push('bt','hd');if(col.now)cl.push('now');}
+          if(r===NR-1)cl.push('bb');
+          if(ci===0)cl.push('bl');if(ci===n-1)cl.push('br');
+          if(r===0&&ci===0)cl.push('ctl');if(r===0&&ci===n-1)cl.push('ctr');
+          if(r===NR-1&&ci===0)cl.push('cbl');if(r===NR-1&&ci===n-1)cl.push('cbr');
+          rows[r]+=`<td class="${cl.join(' ')}">${col.cells[r]}</td>`;
+        }
+      });
+    });
+    if(reserve>0){cols+=`<col class="c-fill" style="width:${reserve}px">`;w+=reserve;
+      for(let r=0;r<NR;r++)rows[r]+='<td class="gap"></td>';}
+    const tb=document.getElementById('baziTable');
+    tb.style.width=w+'px';tb.style.setProperty('--wp',wp+'px');
+    tb.innerHTML='<colgroup>'+cols+'</colgroup>'+rows.map((h,r)=>`<tr class="r${r}">${h}</tr>`).join('');
+    attachHSV();
   }
   function renderSides(){
-    const dEl=document.getElementById('pr-curdayun');
-    if(selLP>=0&&lps[selLP]){
-      dEl.style.display='block';
-      dEl.innerHTML=pillarTable([{title:'Dayun',now:selLP===curIdx,sub:lpRange(selLP),t:lps[selLP].t,b:lps[selLP].b}]);
-    }else{dEl.style.display='none';dEl.innerHTML='';}
-    // ordre de la selection : annee, mois, jour, heure
-    const items=[{title:'Année',now:selYear===cy,sub:selYear,t:ytf(selYear),b:ybf(selYear)}];
-    if(selMonth){const D=locD(selMonth.ms);items.push({title:'Mois',sub:MOIS_FR[D.getUTCMonth()+1],t:selMonth.t,b:selMonth.b});}
-    if(selDay)items.push({title:'Jour',sub:selDay.D.getUTCDate(),t:selDay.t,b:selDay.b});
-    if(selHour)items.push({title:'Heure',sub:HRANGE(selHour.b),t:selHour.t,b:selHour.b});
-    document.getElementById('pr-curdate').innerHTML=pillarTable(items);
+    const blocks=[{lbl:true,cols:THEMECOLS}];let reserve=0;
+    if(TEMP_ON){
+      if(selLP>=0&&lps[selLP])blocks.push({cols:[sideCol('Dayun',selLP===curIdx,lpRange(selLP),lps[selLP].t,lps[selLP].b)]});
+      else reserve+=128;
+      // ordre de la selection : annee, mois, jour, heure
+      const items=[sideCol('Année',selYear===cy,selYear,ytf(selYear),ybf(selYear))];
+      if(selMonth){
+        // Le pilier reste celui du mois solaire ; la date affichee est le mois civil du jour choisi,
+        // ou a defaut les bornes du mois solaire (ex. 7 nov – 7 déc)
+        const D=locD(selMonth.ms),E=locD(jieEnd(selMonth.y,selMonth.k));
+        const sub=selDay?MOIS_FR[selDay.D.getUTCMonth()+1]
+          :D.getUTCDate()+' '+MOIS_AB[D.getUTCMonth()+1]+' – '+E.getUTCDate()+' '+MOIS_AB[E.getUTCMonth()+1];
+        items.push(sideCol('Mois',false,sub,selMonth.t,selMonth.b));
+      }
+      if(selDay)items.push(sideCol('Jour',false,selDay.D.getUTCDate(),selDay.t,selDay.b));
+      if(selHour)items.push(sideCol('Heure',false,HRANGE(selHour.b),selHour.t,selHour.b));
+      blocks.push({cols:items});reserve+=(4-items.length)*108;
+    }
+    buildMain(blocks,reserve);
   }
   /* ── Etat visuel : encadre pour l'actuel, ambre pour la selection ── */
   function markAll(){
@@ -923,7 +1003,7 @@ document.getElementById('calcBtn').addEventListener('click',function(){
     selMonth=null;selDay=null;selHour=null;
     renderMonths();renderDays();renderHours();renderSides();markAll();
   }
-  document.getElementById('lpYearsGrid').innerHTML=lps.map((lp,li)=>{let html='<div class="lp-years-col">';const yEnd=(lps[li+1]?lps[li+1].sy-1:lp.sy+9);for(let ay=lp.sy;ay<=yEnd;ay++){const at=ytf(ay),ab=ybf(ay),cur=(ay===cy),tCY=ECOLS[T[at].e],bCY=ECOLS[B[ab].e];html+=`<div class="lp-year-item" data-y="${ay}" data-lp="${li}" title="Cliquez pour afficher cette année à côté du thème"><span class="lp-year-num">${ay}</span><div style="display:flex;align-items:baseline"><span style="font-size:13px;line-height:1;color:${tCY}">${T[at].c}</span><span style="font-size:13px;line-height:1;color:${bCY}">${B[ab].c}</span></div></div>`;}return html+'</div>';}).join('');
+  document.getElementById('lpYearsGrid').innerHTML=lps.map((lp,li)=>{let html='<div class="lp-years-col">';const yEnd=(lps[li+1]?lps[li+1].sy-1:lp.sy+9);for(let ay=lp.sy;ay<=yEnd;ay++){const at=ytf(ay),ab=ybf(ay),cur=(ay===cy),tCY=ECOLS[T[at].e],bCY=ECOLS[B[ab].e];html+=`<div class="lp-year-item" data-y="${ay}" data-lp="${li}" title="Cliquez pour afficher cette année à côté du thème"><span class="lp-year-num">${ay}</span><div style="display:flex;align-items:baseline"><span class="ly-ch" style="font-size:13px;line-height:1;color:${tCY}">${T[at].c}</span><span class="ly-ch" style="font-size:13px;line-height:1;color:${bCY}">${B[ab].c}</span></div></div>`;}return html+'</div>';}).join('');
   // Selection d'un dayun ou d'une annee
   ['#lpTopGrid .lp-col','#lpHeader > div'].forEach(s=>
     document.querySelectorAll(s).forEach((el,i)=>{el.onclick=function(){selectDayun(i);};}));
@@ -936,14 +1016,14 @@ document.getElementById('calcBtn').addEventListener('click',function(){
     const drill=['pr-months','pr-days','pr-hours'];
     if(TEMP_ON&&!on)TEMP_MEM=drill.map(function(id){return document.getElementById(id).style.display;});
     TEMP_ON=on;
-    ['pr-dayuns','pr-curdayun','pr-curdate','gap1'].forEach(function(id){
-      document.getElementById(id).style.display=on?'block':'none';});
+    document.getElementById('pr-dayuns').style.display=on?'block':'none';
     drill.forEach(function(id,i){
       document.getElementById(id).style.display=on?TEMP_MEM[i]:'none';});
     document.getElementById('temporalWrap').style.display='flex';
     document.getElementById('temporalResetBtn').style.display=on?'inline-flex':'none';
     document.getElementById('temporalBtn').innerHTML=on
       ?'Masquer le temporel &#8593;':'Afficher le temporel &#8595;';
+    renderSides();
   }
   document.getElementById('temporalResetBtn').onclick=function(){
     selLP=(curIdx>=0?curIdx:0);
@@ -968,16 +1048,14 @@ document.getElementById('calcBtn').addEventListener('click',function(){
   renderSides();markAll();showTemporal(false);
 
   // Survol ou clic sur la case Heure : detail de l'heure solaire vraie
-  (function(){
+  document.getElementById('pr-tsv').style.display='none';HSVPIN=false;
+  function attachHSV(){
     const sec=document.getElementById('pr-tsv'),cells=document.querySelectorAll('.hsv-toggle');
-    sec.style.display='none';HSVPIN=false;
     cells.forEach(function(el){
-      el.onmouseenter=function(){if(!HSVPIN)sec.style.display='block';};
-      el.onmouseleave=function(){if(!HSVPIN)sec.style.display='none';};
       el.onclick=function(){HSVPIN=!HSVPIN;sec.style.display=HSVPIN?'block':'none';
         if(HSVPIN)sec.scrollIntoView({block:'nearest',behavior:'smooth'});};
     });
-  })();
+  }
   const r=document.getElementById('result');r.style.height='auto';r.style.overflow='visible';r.style.margin='';r.style.padding='';r.style.display='block';document.getElementById('print-btn-wrap').style.display='flex';
 });
 document.getElementById('resetBtn').addEventListener('click',function(){

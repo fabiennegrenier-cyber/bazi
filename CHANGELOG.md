@@ -94,3 +94,57 @@ le calculateur d'origine.
 - Second bouton **Réinitialiser le temporel**, à côté de « Masquer », qui remet
   la sélection sur le dayun et l'année en cours et referme les sous-sections.
 
+
+## BaZi-Janae 1.5
+
+### Calculs
+
+- **Flèches des déités** : reprogrammées selon l'annexe 19. Même polarité que
+  le Maître du Jour : Parallèle et Production ↑, Richesse, Pouvoir et
+  Ressource ↓. Polarité opposée : l'inverse. Auparavant, toutes les déités de
+  même polarité portaient ↑ et toutes celles de polarité opposée ↓.
+- **Mois sélectionné** : le pilier reste celui du mois solaire (ex. Jǐ Hài,
+  7 nov – 7 déc), mais la date affichée suit désormais le jour choisi. Le
+  7 décembre apparaît en décembre, et non plus en novembre. Sans jour choisi,
+  la case indique les bornes du mois solaire.
+
+### Graphisme
+
+- Thème, dayun et piliers sélectionnés réunis dans une seule table : lignes et
+  cadres parfaitement alignés à l'écran comme à l'impression, même liseré
+  partout.
+- Taille des déités unifiée dans toutes les colonnes, en troncs comme en
+  troncs cachés, dans le thème, les grandes périodes et les piliers
+  sélectionnés.
+- À l'impression, la ligne d'en-tête (PILIERS, HEURE… DAYUN, ANNÉE…) a une
+  taille unique.
+- Encadré de l'heure solaire vraie : encadré et centré à l'écran, masqué à
+  l'impression.
+- Recherche du lieu : si aucun service de recherche n'est joignable, un message
+  le dit clairement et les champs latitude, longitude et décalage horaire
+  s'ouvrent pour une saisie à la main.
+
+### Impression
+
+- Tout le bilan tient sur une seule page A4, même avec les mois, les jours et
+  les heures ouverts.
+- Titre principal : « Vos Quatre Piliers », avec un espace avant le thème.
+  Tous les titres de section ont la taille du titre « Années ».
+- Première ligne (Piliers, Heure, Jour…) et colonne des libellés (Date,
+  Troncs célestes…) agrandies.
+- Déités agrandies et de taille identique partout (thème, piliers
+  sélectionnés, grandes périodes).
+- Idéogrammes, éléments et pinyin sont désormais tous réglés pour
+  l'impression : plus de libellés coupés sur deux lignes.
+
+### Ajustements
+
+- Maître du Jour : la mention Fort / Moyen / Faible disparaît après la saison.
+- Case Heure : le détail de l'heure solaire vraie s'ouvre et se ferme au clic
+  seulement. Le survol faisait trembler l'écran.
+- Dans un binôme, déité, élément, nom du tronc, nom de la branche et troncs
+  cachés ont une seule taille : 11 px à l'écran et 9 px à l'impression dans le
+  thème, une taille en dessous dans les grandes périodes. L'animal reste plus
+  petit.
+- « Vos Quatre Piliers » en plus grand, avec davantage d'espace sous le titre
+  et une zone blanche avant les grandes périodes.
